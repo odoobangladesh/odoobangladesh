@@ -4,6 +4,7 @@ import { MetricStrip } from "@/components/metric-strip";
 import { PackageCta } from "@/components/package-cta";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { LinkTiles, PageIntro } from "@/components/visual-ui";
+import { SurfaceShell } from "@/components/surface-shell";
 import { listDocs } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default async function ComparisonsIndexPage() {
   const comparisons = await listDocs("comparisons");
 
   return (
-    <div>
+    <SurfaceShell surface="docs">
       <ScrollReveal />
       <section className="site-container section-y">
         <div data-reveal>
@@ -76,6 +77,6 @@ export default async function ComparisonsIndexPage() {
 
         <ContinueExploring excludeHref="/comparisons" />
       </section>
-    </div>
+    </SurfaceShell>
   );
 }

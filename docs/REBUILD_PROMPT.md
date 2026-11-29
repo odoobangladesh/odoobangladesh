@@ -41,7 +41,7 @@ Goals:
 3. Act as a learning hub (guides, syllabi, events stub, forum stub).
 
 Positioning constraints (non-negotiable):
-- Educational / community voice first. Soft commercial path to Binary Quest Limited (operator / Odoo partner).
+- Educational / community voice first. Soft commercial path for consultations. **Operator (Binary Quest Limited) stays internal** — do not name it in visitor-facing UI, CTAs, or SEO copy.
 - NOT an official Odoo S.A. property. No Odoo logo, wordmark, purple palette, or product-UI imitation.
 - Light theme only. No dark-mode toggle / prefers-color-scheme dark theme.
 - Footer on every page: “Not affiliated with Odoo S.A.”
@@ -90,7 +90,7 @@ Operator config (siteConfig):
 8. Packages CTA band
 
 ### Pillar / hand-authored pages
-- /about — operator disclosure (Binary Quest), what the portal is/isn’t, sister-site roles
+- /about — independent community portal framing (no public Binary Quest operator naming); related resources only
 - /faq — FAQ with FAQPage JSON-LD
 - /contact — inquiry form (supports ?interest=&package= query defaults)
 - /partners — partner guidance + path to Binary Quest

@@ -71,7 +71,7 @@ export function LandingHero({
       {!reduced ? (
         <div className="landing-hero-fx" aria-hidden="true">
           <Aurora
-            colorStops={["#064634", "#0A6B4F", "#1A8F6E", "#0A6B4F"]}
+            colorStops={["#0B7A76", "#11A5A0", "#F7C23E", "#D7402B"]}
             direction="top"
             lightMode
             mouseInteraction
@@ -144,6 +144,7 @@ export function LandingHero({
                 key={id}
                 type="button"
                 className="audience-dial-btn"
+                data-path={id}
                 aria-pressed={audience === id}
                 onClick={() => setAudience(id)}
               >
@@ -171,8 +172,8 @@ export function LandingHero({
             </Link>
           </FadeContent>
 
-          <p className="mt-5 text-xs leading-5 text-ink-muted">
-            Independent community portal. Not affiliated with Odoo S.A.
+          <p className="mt-5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink">
+            Independent community platform · Not affiliated with Odoo S.A.
           </p>
         </div>
 

@@ -5,18 +5,17 @@ import { ConsultationBand } from "@/components/consultation-band";
 import { PackageCta } from "@/components/package-cta";
 import { TrustHighlights } from "@/components/trust-highlights";
 import { PageIntro } from "@/components/visual-ui";
+import { SurfaceShell } from "@/components/surface-shell";
 import { packages } from "@/lib/packages";
-import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Odoo Implementation Packages Bangladesh",
   description:
-    "Starter, Business, Growth, and Enterprise Odoo packages for Bangladesh, plus Care Plan AMC and hosting. Commercial clarity without public discounting. Talk to Binary Quest.",
+    "Starter, Business, Growth, and Enterprise Odoo packages for Bangladesh, plus Care Plan AMC and hosting. Commercial clarity without public discounting.",
   alternates: { canonical: "/packages" },
   keywords: [
     "Odoo packages Bangladesh",
     "Odoo implementation Bangladesh",
-    "Odoo partner Dhaka",
     "Odoo Care Plan",
   ],
 };
@@ -26,9 +25,9 @@ export default function PackagesPage() {
   const care = packages.find((p) => p.slug === "care-plan");
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="commercial" className="site-container section-y">
       <PageIntro
-        eyebrow={`Commercial packaging · Implemented by ${siteConfig.operator.name}`}
+        eyebrow="Commercial packaging · Fixed-scope starting points"
         title="Odoo packages for Bangladesh"
         description="Clear starting scopes for businesses evaluating Odoo. Learn here; request a consultation when you are ready. Pricing is quoted after discovery, not published as a discount sheet."
       />
@@ -119,29 +118,16 @@ export default function PackagesPage() {
 
       <ConsultationBand
         title="Request ERP consultation"
-        description="Tell us your industry and timeline. Business enquiries go to Binary Quest; learners get training guidance."
+        description="Tell us your industry and timeline. Business enquiries get a scoped reply; learners get training guidance."
         defaultInterest="talk-to-specialist"
       />
 
       <div className="mt-12">
         <TrustHighlights
           title="Proof before you purchase"
-          description="Educational workshop patterns here; full case studies and company background on Binary Quest."
+          description="Educational workshop patterns and community learning signals. This portal does not invent case studies."
         />
       </div>
-
-      <p className="mt-8 text-sm text-ink-muted">
-        Full case studies and company background live on{" "}
-        <a
-          className="btn-tertiary"
-          href={siteConfig.sisterSites.binaryquest.url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          binaryquest.com
-        </a>
-        . This community portal stays educational.
-      </p>
-    </div>
+    </SurfaceShell>
   );
 }

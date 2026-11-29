@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/inquiry-form";
 import { JsonLd } from "@/components/json-ld";
+import { SurfaceShell } from "@/components/surface-shell";
 import { PageIntro } from "@/components/visual-ui";
 import {
   communityEvents,
@@ -90,7 +91,7 @@ export default async function EventDetailPage({
   const defaultMessage = `Webinar registration interest: ${event.title} (${event.slug})`;
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="learn" className="site-container section-y">
       <JsonLd data={schemas} />
       <PageIntro
         eyebrow="Events & webinars"
@@ -156,6 +157,6 @@ export default async function EventDetailPage({
           defaultMessage={defaultMessage}
         />
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

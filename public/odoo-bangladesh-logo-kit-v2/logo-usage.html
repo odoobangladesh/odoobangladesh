@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odoo Bangladesh logo usage</title>
+<style>
+:root{--teal:#0E7C86;--coral:#F26B4F;--gold:#F2B134;--ink:#14211D;--mist:#EEF5F5;color-scheme:light}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;color:var(--ink);background:#fff}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px}h2{font-size:20px;margin-top:40px;border-top:1px solid #dde;padding-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tile{border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;border:1px solid #dde}
+.tile small{font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #dde;padding:8px;text-align:left;vertical-align:top}
+code{background:var(--mist);padding:2px 6px;border-radius:4px;font-size:14px}
+pre{background:var(--mist);padding:14px;border-radius:8px;overflow:auto;font-size:13px}
+.sw{display:flex;gap:12px;flex-wrap:wrap}.sw div{width:120px;height:64px;border-radius:8px;padding:8px;box-sizing:border-box;font-size:13px}
+.ok{color:#0B6B33}.no{color:#A12D1B}
+</style></head><body><main>
+<h1>Odoo Bangladesh logo usage</h1>
+<p>Logo concept: three woven rings (learners, professionals, developers). Wordmark: Poppins Bold, converted to outlines. Use the SVG files on the web and the PNGs only where SVG is not accepted.</p>
+
+<h2>1. Which file where</h2>
+<div class="grid">
+<div class="tile"><img src="logo-primary.svg" alt="Primary logo" height="64"><small><b>logo-primary.svg</b><br>Header and footer on white or light backgrounds.</small></div>
+<div class="tile" style="background:#14211D;color:#fff"><img src="logo-primary-reversed.svg" alt="Reversed logo" height="64"><small><b>logo-primary-reversed.svg</b><br>Dark backgrounds (Ink or darker).</small></div>
+<div class="tile" style="background:#0E7C86;color:#fff"><img src="logo-primary-mono-white.svg" alt="White logo" height="64"><small><b>logo-primary-mono-white.svg</b><br>Teal, coral or photo backgrounds. Never the full-colour logo on teal.</small></div>
+<div class="tile" style="background:#EEF5F5"><img src="logo-primary-mono-ink.svg" alt="One-colour logo" height="64"><small><b>logo-primary-mono-ink.svg</b><br>One-colour print, stamps, invoices, light tinted backgrounds.</small></div>
+<div class="tile"><img src="logo-stacked.svg" alt="Stacked logo" height="110"><small><b>logo-stacked.svg</b><br>Centred layouts, posters, slide covers.</small></div>
+<div class="tile"><img src="logo-wordmark.svg" alt="Wordmark" height="32"><small><b>logo-wordmark.svg</b><br>Name only, when the symbol already appears nearby.</small></div>
+<div class="tile"><div style="display:flex;gap:16px;align-items:center"><img src="logo-symbol.svg" alt="Symbol" height="64"><img src="logo-symbol-bold.svg" alt="Bold symbol" height="24"></div><small><b>logo-symbol.svg</b> for 24 px and up.<br><b>logo-symbol-bold.svg</b> for 16 to 32 px (thicker rings).</small></div>
+<div class="tile"><div style="display:flex;gap:16px;align-items:center"><img src="badge.svg" alt="Badge" height="64"><img src="favicon.svg" alt="Favicon" height="32"></div><small><b>badge.svg</b> for avatars and app icons.<br><b>favicon.svg</b> for browser tabs.</small></div>
+</div>
+
+<h2>2. Size and space</h2>
+<table>
+<tr><th>Clear space</th><td>Keep half the symbol height free on every side.</td></tr>
+<tr><th>Minimum size</th><td>Full logo 120 px wide (30 mm in print). Symbol alone 24 px, or 16 px with the bold symbol. Below 120 px wide, use the symbol only.</td></tr>
+<tr><th>Header</th><td>40 px high on desktop. On phones use the symbol only (see the snippet in <code>site-snippet.html</code>).</td></tr>
+<tr><th>Social avatar</th><td>Use <code>badge-512.png</code>. Keep it square; platforms crop it to a circle.</td></tr>
+</table>
+
+<h2>3. Do and don't</h2>
+<table>
+<tr><td class="ok">Do</td><td>Use the files as supplied. Scale proportionally. Put the disclosure line ("Independent community platform. Not affiliated with Odoo S.A.") near the header or footer logo.</td></tr>
+<tr><td class="no">Don't</td><td>Recolour, stretch, rotate, outline, add shadows or effects, or re-type the wordmark in another font.</td></tr>
+<tr><td class="no">Don't</td><td>Place the full-colour logo on teal or coral, or on busy photos without a solid panel.</td></tr>
+<tr><td class="no">Don't</td><td>Put the Odoo logo or Odoo's purple (#714B67) in or beside this logo, or restyle the word "Odoo" in the name.</td></tr>
+<tr><td class="no">Don't</td><td>Use the national flag's red-and-green circle as decoration around the logo.</td></tr>
+<tr><td class="no">Don't</td><td>Use the symbol as a decorative pattern in a way that could be mistaken for the Odoo brand.</td></tr>
+</table>
+
+<h2>4. Colours</h2>
+<div class="sw"><div style="background:#0E7C86;color:#fff">Teal<br>#0E7C86</div><div style="background:#F26B4F;color:#14211D">Coral<br>#F26B4F</div><div style="background:#F2B134;color:#14211D">Gold<br>#F2B134</div><div style="background:#14211D;color:#fff">Ink<br>#14211D</div><div style="background:#EEF5F5;color:#14211D;border:1px solid #dde">Mist<br>#EEF5F5</div></div>
+<p>Text contrast (approximate, confirm with a checker): white on teal about 4.9:1, ink on coral about 5.5:1, ink on gold about 8.8:1. White on coral fails, so coral and gold are for fills with ink text.</p>
+
+<h2>5. Website setup</h2>
+<p>Copy the files to your site root and paste from <code>site-snippet.html</code>. Use <code>&lt;img&gt;</code> tags, not inline SVG, so the weave masks keep working. Give the main logo link <code>alt="Odoo Bangladesh"</code> and the symbol-only phone version an empty <code>alt</code> when it sits beside text.</p>
+
+<h2>6. Before launch</h2>
+<p>Confirm Odoo's written approval covers the name inside the logo. Run a trademark and image-similarity search on the symbol. Have a designer review the final artwork.</p>
+</main></body></html>

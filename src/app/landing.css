@@ -434,10 +434,25 @@ a.decision-hub-core:focus-visible {
     color var(--dur-fast) var(--ease-out);
 }
 
+/* Business (default) = turquoise + ink text */
 .audience-dial-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* Professional = Vermilion Deep + white text */
+.audience-dial-btn[data-path="professional"][aria-pressed="true"] {
   border-color: var(--brand);
   background: var(--brand);
   color: var(--on-brand);
+}
+
+/* Developer = Marigold + ink text */
+.audience-dial-btn[data-path="developer"][aria-pressed="true"] {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold);
+  color: var(--ink);
 }
 
 .audience-dial-btn:focus-visible {

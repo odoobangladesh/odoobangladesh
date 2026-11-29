@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CtaSpark } from "@/components/cta-spark";
+import { ServiceDisclosure } from "@/components/operator-disclosure";
 import SpotlightCard from "@/components/react-bits/SpotlightCard/SpotlightCard";
+import { siteConfig } from "@/lib/site";
 import { withStoredUtms } from "@/lib/utm";
 
 export function PackageCta({
   packageSlug,
-  label = "Talk to Binary Quest",
+  label = "Request a consultation",
 }: {
   packageSlug?: string;
   label?: string;
@@ -25,7 +27,7 @@ export function PackageCta({
   return (
     <SpotlightCard
       theme="dark"
-      spotlightColor="#DDF1E8"
+      spotlightColor="#FBF3E3"
       intensity={0.18}
       spotlightSize={320}
       softness={0.8}
@@ -44,17 +46,11 @@ export function PackageCta({
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-brand-tint">
         Odoo Bangladesh is a community learning portal—not an agency
-        storefront. When you need an implementation quote,{" "}
-        <a
-          className="underline underline-offset-4 hover:text-on-brand"
-          href="https://www.binaryquest.com/service/odoo-partner-bangladesh"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Binary Quest
-        </a>{" "}
-        prepares it after a short discovery call. No public discount list.
+        storefront. When you need an implementation quote, we arrange a short
+        discovery call with {siteConfig.operator.name.replace(/ Limited$/, "")}.
+        No public discount list.
       </p>
+      <ServiceDisclosure className="mt-3 text-brand-tint" />
       <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <CtaSpark>
           <Link

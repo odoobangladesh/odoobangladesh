@@ -1,6 +1,6 @@
 # Branding & Design Guideline
 
-Last revised: 2026-11-17 (v3 — Visual data representation)
+Last revised: 2026-11-26 (v4 — Audience flex on Quiet Premium)
 
 ---
 
@@ -50,6 +50,7 @@ These are product constraints for visual design.
 - **No official Odoo brand assets.** No Odoo logo, wordmark, Odoo purple palette, or imitation of the corporate product UI.
 - **Name usage.** "Odoo" may appear in titles and body copy as the product discussed, always paired with community identity ("Odoo Bangladesh", "community portal").
 - **Disclaimer.** Every page footer must continue to state that the site is not affiliated with Odoo S.A. The disclaimer must stay readable (see contrast rules) — never hidden, faded, or animated away.
+- **Operator stays internal.** Binary Quest Limited may operate the portal and receive leads behind the scenes, but visitor-facing UI must not name Binary Quest as operator, implementer, or form recipient. Present as an independent community platform.
 - **Bengali-ready.** All type choices must render Bengali script well. Never ship a font stack without a Bengali-capable fallback.
 
 ---
@@ -76,6 +77,33 @@ These are product constraints for visual design.
 - Numbered markers (01 / 02 / 03) unless the content is truly a sequence.
 - Appending "→" to every link and button.
 - Cream background + terracotta accent, or near-black + neon accent.
+
+### 3.1 Audience flex (same brand, three intensities)
+
+Quiet Premium is the **house style**. Do not invent a second brand, a Binary Quest brochure look, or a dark/neon SaaS skin. Flex **density, warmth, and CTA weight** by page job so business buyers, developers, and learners each feel at home.
+
+| Surface | Audience job | Intensity | Visual emphasis |
+|---------|--------------|-----------|-----------------|
+| Learning / training / career hubs | Learners + early explorers | **Warm clarity** | Softer hierarchy, clear “start here” paths, progress/steps, friendlier empty states; keep generous space |
+| Modules / docs / comparisons / resources | Developers + researchers | **Precise utility** | Scan-first reading, denser lists/tables/code, sticky TOC, less decorative motion; still Quiet Premium tokens |
+| Packages / industries / contact / paid ad landings | Business buyers | **Confident commercial** | Stronger CTA bands, proof near forms, tighter decision structure, less editorial air below the fold |
+
+**Rules**
+
+1. **One system.** Same tokens, type, light theme, community identity, footer disclaimer. Only composition and emphasis change.
+2. **Homepage bridges all three.** Hero stays the single memorable moment; below it, audience paths (switcher / coverage / packages) must be obvious without three competing visual brands.
+3. **Commercial pages convert without looking like an agency site.** Prefer deep-green package bands, sticky CTA, and proof teasers over salesy gradients, countdown urgency, or stock hero collages.
+4. **Learner pages do not hard-sell.** Keep CTAs present but secondary; training/career surfaces should feel inviting, not pipeline-first.
+5. **Developer pages prioritize usability over atmosphere.** Prefer clarity of docs chrome over hero theater; motion only when it explains structure (TOC, progress, expand).
+6. **Ad landings** (per `AD_LANDING_KEYWORD_MAP.md`): faster path to the relevant package/form; quieter education chrome; same brand tokens.
+7. **Proof placement.** On commercial surfaces, workshop/outcome proof sits near CTAs when that content already exists — restyle/placement only; do not invent claims and do not brand proof as Binary Quest operator disclosure.
+8. **Imagery.** Prefer real Bangladesh community / work context when assets already exist. Do not add generic stock that changes meaning. Abstract patterns stay ≤ presentation decoration (§6 Hero).
+
+**Do not**
+
+- Split the site into three color systems or three logo treatments.
+- Make odoobangladesh.com look like binaryquest.com’s corporate site.
+- Force learner traffic into the same visual urgency as package/consultation pages.
 
 ---
 
@@ -331,6 +359,7 @@ Before shipping a layout or component change:
 10. Confirm no new dependency was added without owner approval.
 11. Run build, lint, type-check, and existing tests; all must pass without edits to test expectations.
 12. Review at 360 / 390 / 768 / 1024 / 1440 widths and with keyboard only.
+13. Confirm audience flex (§3.1): learning pages feel inviting, docs feel precise, commercial/ad landings make the next step obvious — without changing tokens or inventing a second brand.
 
 ---
 
@@ -361,6 +390,7 @@ Hard rules:
 - Do NOT change data, copy, MDX/content, routes, collections, API routes, form fields, validation, SEO fields, schemas, or what any CTA does or links to.
 - Authored data is text for developers; the UI should prefer motion graphics and modern visual components over dumping that text as paragraphs when a visual communicates the same facts better (section 1.1). Keep accessible text equivalents.
 - Light theme only. No Odoo logo/wordmark/purple. Keep the "not affiliated with Odoo S.A." footer disclaimer on every page.
+- Apply audience flex from section 3.1 (warm learning, precise docs, confident commercial) using the same Quiet Premium tokens — never a second brand.
 - Use tokens from section 4 only. Animate transform/opacity only. Respect prefers-reduced-motion. No new dependencies without asking.
 
 Process:
@@ -412,6 +442,7 @@ The work is complete only when **all** are true:
 
 - [ ] Every component in section 6 uses tokens and matches its spec.
 - [ ] One orchestrated hero moment per key page; no scattered, repeated effects.
+- [ ] Audience flex (§3.1) is visible by page job: learning / docs / commercial — same tokens, different intensity.
 - [ ] Data, copy, routes, forms, validation, SEO, and CTA destinations are byte-for-byte unchanged (verify with `git diff` — no changes in content, API, or data-loader files).
 - [ ] Light theme only; no dark styles; no Odoo brand assets.
 - [ ] Footer disclaimer visible on every page.

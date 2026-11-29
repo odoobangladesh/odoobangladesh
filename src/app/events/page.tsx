@@ -3,6 +3,7 @@ import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterCard } from "@/components/newsletter-card";
+import { SurfaceShell } from "@/components/surface-shell";
 import { PageIntro } from "@/components/visual-ui";
 import {
   listPastEvents,
@@ -105,7 +106,7 @@ export default function EventsPage() {
   ];
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="learn" className="site-container section-y">
       <JsonLd data={schemas} />
       <PageIntro
         title="Events & webinars"
@@ -176,6 +177,6 @@ export default function EventsPage() {
         </div>
         <NewsletterCard />
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

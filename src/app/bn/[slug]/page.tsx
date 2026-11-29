@@ -122,7 +122,7 @@ export default async function BanglaMirrorPage({
         <div className="prose prose-obd mt-8 max-w-none">{content}</div>
         <ConsultationBand
           title="পরামর্শ অনুরোধ করুন"
-          description="শিক্ষামূলক পোর্টাল প্রথমে। ব্যবসায়িক আগ্রহ Binary Quest-এ যায়, উৎস odoobangladesh.com।"
+          description="শিক্ষামূলক পোর্টাল প্রথমে। ব্যবসায়িক আগ্রহের জন্য আমাদের টিম পরবর্তী ধাপ জানাবে।"
           defaultInterest="talk-to-specialist"
         />
       </div>

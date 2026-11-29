@@ -5,6 +5,7 @@ import { MetricStrip } from "@/components/metric-strip";
 import { ProcessDiagram } from "@/components/process-diagram";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { LinkTiles, PageIntro } from "@/components/visual-ui";
+import { SurfaceShell } from "@/components/surface-shell";
 import { listDocs } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default async function TrainingIndexPage() {
   ]);
 
   return (
-    <div>
+    <SurfaceShell surface="learn">
       <ScrollReveal />
       <section className="site-container section-y">
         <div data-reveal>
@@ -158,6 +159,6 @@ export default async function TrainingIndexPage() {
 
         <ContinueExploring excludeHref="/training" />
       </section>
-    </div>
+    </SurfaceShell>
   );
 }

@@ -23,7 +23,8 @@ export function renderOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          background: "linear-gradient(145deg, #064634 0%, #0a6b4f 55%, #0d1b16 100%)",
+          background:
+            "linear-gradient(145deg, #14211D 0%, #0B7A76 55%, #B3321F 100%)",
           color: "#ffffff",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -38,14 +39,34 @@ export function renderOgImage({
             letterSpacing: "-0.02em",
           }}
         >
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 999,
-              background: "#DDF1E8",
-            }}
-          />
+          <div style={{ display: "flex", gap: 6 }}>
+            <div
+              style={{
+                width: 14,
+                height: 14,
+                borderRadius: 999,
+                background: "#D7402B",
+              }}
+            />
+            <div
+              style={{
+                width: 14,
+                height: 14,
+                borderRadius: 999,
+                background: "#11A5A0",
+                marginLeft: -6,
+              }}
+            />
+            <div
+              style={{
+                width: 14,
+                height: 14,
+                borderRadius: 999,
+                background: "#F7C23E",
+                marginLeft: -6,
+              }}
+            />
+          </div>
           Odoo Bangladesh
         </div>
 
@@ -56,8 +77,8 @@ export function renderOgImage({
               alignSelf: "flex-start",
               padding: "8px 16px",
               borderRadius: 999,
-              background: "rgba(221, 241, 232, 0.16)",
-              color: "#DDF1E8",
+              background: "rgba(251, 243, 227, 0.16)",
+              color: "#FBF3E3",
               fontSize: 22,
               fontWeight: 500,
             }}
@@ -82,7 +103,7 @@ export function renderOgImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: "#DDF1E8",
+            color: "#FBF3E3",
             fontSize: 22,
           }}
         >

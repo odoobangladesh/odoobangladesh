@@ -60,11 +60,11 @@ They split discovery and trust. They do **not** each chase a separate revenue ta
 ### Positioning rules (still binding)
 
 - Keep an educational / community tone for trust.
-- Disclose that Binary Quest operates the portal and delivers implementation.
-- Do not pretend to be a different company, and do not present as official Odoo S.A.
+- **Operator stays internal.** Binary Quest Limited runs the portal and receives qualified leads behind the scenes. Do **not** name Binary Quest as the operator, implementer, or enquiry recipient in public UI, SEO copy, or CTAs. Visitors should experience an independent community platform.
+- Do not present as official Odoo S.A. Keep the Odoo trademark / “not affiliated” disclaimer.
 - Light theme only; no official Odoo brand assets.
 - Student-only training interest is marked `learner`, not forced into sales as SQL.
-- Company-training / buyer consultation with budget becomes commercial pipeline.
+- Company-training / buyer consultation with budget becomes commercial pipeline (routed internally to Binary Quest CRM with source `odoobangladesh.com`).
 
 ---
 
@@ -78,10 +78,10 @@ The product shell for the objective is largely built. **P1 product work is shipp
 - Pillar pages: learning center, implementation guide, pricing guide, career guide, training hubs
 - Learning Center as knowledge hub: audience switcher, learning sequence, searchable catalog (`HubCatalog`), `/resources` index, `/knowledge-hub` → `/learning-center`
 - Commercial packaging: Starter, Business, Growth, Enterprise, Care Plan (`/packages`)
-- About / operator disclosure and sister-site links
+- About page framed as an independent community portal (no public operator naming)
 - Events calendar: upcoming/past split, `/events/[slug]` detail, per-event registration interest, Event JSON-LD
-- Trust teasers (workshop highlights + Binary Quest operator proof) on learning center and packages (home trust band removed in P1 thin-pass)
-- Homepage conversion composition: hero → LiveCoverage → ProcessDiagram → AudienceSwitcher → newsletter/principles → PackageCta (portal index / compare matrix / popular tiles removed from `/`)
+- Trust teasers (workshop / outcome proof) on learning center and packages — no Binary Quest operator branding in public copy
+- Homepage conversion composition: hero → AudienceSwitcher → ProcessDiagram → newsletter/principles → PackageCta (LiveCoverage / portal index / compare matrix / popular tiles removed from `/`)
 - Quiet Premium design system applied (tokens, typography, chrome, forms, docs)
 - First Bangla money-page mirrors under `/bn` with `hreflang` pairs (pricing, implementation cost, accounting, garments, vs Tally)
 
@@ -174,7 +174,7 @@ Product implementation detail: `.cursor/plans/p1_objective_support_29750cb2.plan
 
 **Shipped:**
 
-- [x] Homepage thinned to conversion composition: hero → LiveCoverage → ProcessDiagram → AudienceSwitcher → newsletter/principles → PackageCta (LiveCoverage kept by UI preference)
+- [x] Homepage thinned to conversion composition: hero → AudienceSwitcher → ProcessDiagram → newsletter/principles → PackageCta (LiveCoverage removed for findability pass C)
 - [x] Secondary destinations remain via nav / learning center (portal index, compare matrix, popular tiles removed from `/`)
 
 #### E. SEO and shareability polish

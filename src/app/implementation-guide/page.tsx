@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { ColumnChart } from "@/components/charts";
 import { ProcessDiagram } from "@/components/process-diagram";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SurfaceShell } from "@/components/surface-shell";
 import {
   FeatureRows,
   PageIntro,
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function ImplementationGuidePage() {
   return (
-    <div>
+    <SurfaceShell surface="docs">
       <ScrollReveal />
       <div className="site-container section-y">
       <div className="mx-auto max-w-[var(--reading)]">
@@ -409,6 +410,6 @@ export default function ImplementationGuidePage() {
         </div>
       </div>
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

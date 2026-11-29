@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { DonutChart, GroupedBars } from "@/components/charts";
 import { RangeBars } from "@/components/range-bars";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { SurfaceShell } from "@/components/surface-shell";
 import {
   FeatureRows,
   InfoTiles,
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function PricingGuidePage() {
   return (
-    <div>
+    <SurfaceShell surface="commercial">
       <ScrollReveal />
       <div className="site-container section-y">
       <div className="mx-auto max-w-[var(--reading)]">
@@ -338,6 +339,6 @@ export default function PricingGuidePage() {
         </div>
       </div>
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

@@ -3,7 +3,7 @@ import { trustHighlights } from "@/lib/trust-highlights";
 
 export function TrustHighlights({
   title = "Trust & proof",
-  description = "Workshop outcomes and operator proof. Named customer case studies live on Binary Quest — this portal does not invent them.",
+  description = "Workshop outcomes and community learning proof. This portal does not invent testimonials or named case studies.",
 }: {
   title?: string;
   description?: string;
@@ -23,7 +23,9 @@ export function TrustHighlights({
       <ul className="directory-list directory-list-1 mt-6">
         {trustHighlights.map((item) => {
           const meta =
-            item.kind === "operator" ? "Operator proof" : "Workshop highlight";
+            item.kind === "community"
+              ? "Community signal"
+              : "Workshop highlight";
           const body = (
             <>
               <span className="directory-row-copy min-w-0">

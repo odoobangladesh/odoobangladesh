@@ -323,9 +323,11 @@ export function PageIntro({
   eyebrow?: string;
 }) {
   return (
-    <header className="max-w-3xl">
+    <header className="page-intro max-w-3xl">
       {eyebrow ? (
-        <p className="text-sm font-medium text-ink-muted">{eyebrow}</p>
+        <p className="page-intro-eyebrow text-sm font-medium text-ink-muted">
+          {eyebrow}
+        </p>
       ) : null}
       <BlurText
         as="h1"

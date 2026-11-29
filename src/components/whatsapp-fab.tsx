@@ -35,7 +35,7 @@ export function WhatsAppFab() {
       rel="noopener noreferrer"
       className={`group fixed right-[var(--gutter)] z-40 ${
         offsetForSticky
-          ? "bottom-[calc(var(--gutter)+5.25rem+env(safe-area-inset-bottom))]"
+          ? "bottom-[calc(var(--sticky-cta-h)+var(--space-3)+env(safe-area-inset-bottom))]"
           : "bottom-[max(var(--gutter),env(safe-area-inset-bottom))]"
       }`}
       aria-label="Chat on WhatsApp"

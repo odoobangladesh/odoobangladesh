@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { SurfaceShell } from "@/components/surface-shell";
 
 export const metadata: Metadata = {
   title: "Odoo Career Path Guide (Bangladesh)",
@@ -10,8 +11,9 @@ export const metadata: Metadata = {
 
 export default function CareerGuidePage() {
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="learn" className="site-container section-y">
       <div className="mx-auto max-w-[var(--reading)]">
+      <header className="page-intro">
       <h1 className="font-display text-[length:var(--text-h1)] font-bold tracking-[var(--tracking-h1)] text-ink">
         Odoo career path guide (Bangladesh)
       </h1>
@@ -20,6 +22,7 @@ export default function CareerGuidePage() {
         study plan, not a placement service, and this portal is not affiliated
         with Odoo S.A.
       </p>
+      </header>
 
       <div className="prose prose-obd mt-8 max-w-none [&_h2]:scroll-mt-24">
         <h2>Pick a track before collecting certificates</h2>
@@ -176,6 +179,6 @@ export default function CareerGuidePage() {
         </div>
       </div>
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

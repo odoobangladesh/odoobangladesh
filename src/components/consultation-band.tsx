@@ -13,7 +13,7 @@ type Interest =
 /** End-of-page consultation form for commercial surfaces. */
 export function ConsultationBand({
   title = "Request a consultation",
-  description = "Share your context. Qualified business interest is routed to Binary Quest with source tagged as odoobangladesh.com.",
+  description = "Share your context. Our team reviews business enquiries and replies with next steps.",
   defaultInterest = "erp-assessment",
   defaultPackage,
 }: {
@@ -23,18 +23,20 @@ export function ConsultationBand({
   defaultPackage?: string;
 }) {
   return (
-    <section className="mt-12 border-t border-line pt-10">
-      <h2 className="font-display text-lg font-semibold tracking-tight text-ink md:text-xl">
-        {title}
-      </h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
-        {description}
-      </p>
-      <div className="mt-6 max-w-xl">
-        <InquiryForm
-          defaultInterest={defaultInterest}
-          defaultPackage={defaultPackage}
-        />
+    <section className="consultation-band mt-12">
+      <div className="consultation-band-inner">
+        <h2 className="font-display text-lg font-semibold tracking-tight text-ink md:text-xl">
+          {title}
+        </h2>
+        <p className="mt-2 max-w-2xl text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink-muted">
+          {description}
+        </p>
+        <div className="mt-6 max-w-xl">
+          <InquiryForm
+            defaultInterest={defaultInterest}
+            defaultPackage={defaultPackage}
+          />
+        </div>
       </div>
     </section>
   );

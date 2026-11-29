@@ -21,7 +21,7 @@ export type OdooPackage = {
 
 /**
  * Commercial packaging for odoobangladesh.com (domain strategy §5–§6).
- * Scopes mirror Binary Quest’s fixed-scope practice offers without publishing
+ * Scopes mirror fixed-scope practice offers without publishing
  * discounted price lists. Quotes follow a discovery call.
  */
 export const packages: OdooPackage[] = [
@@ -55,7 +55,7 @@ export const packages: OdooPackage[] = [
       { href: "/implementation-guide", label: "Implementation guide" },
       { href: "/comparisons/odoo-vs-tally", label: "Odoo vs Tally" },
     ],
-    ctaLabel: "Talk to Binary Quest about Starter",
+    ctaLabel: "Talk about Starter",
   },
   {
     slug: "business",
@@ -87,7 +87,7 @@ export const packages: OdooPackage[] = [
       { href: "/modules/purchase", label: "Purchase module guide" },
       { href: "/implementation-guide", label: "Implementation guide" },
     ],
-    ctaLabel: "Talk to Binary Quest about Business",
+    ctaLabel: "Talk about Business",
   },
   {
     slug: "growth",
@@ -119,7 +119,7 @@ export const packages: OdooPackage[] = [
       { href: "/modules/manufacturing", label: "Manufacturing module guide" },
       { href: "/odoo-implementation-cost-bangladesh", label: "Implementation cost guide" },
     ],
-    ctaLabel: "Talk to Binary Quest about Growth",
+    ctaLabel: "Talk about Growth",
   },
   {
     slug: "enterprise",
@@ -158,7 +158,7 @@ export const packages: OdooPackage[] = [
       { href: "/pricing-guide", label: "Pricing guide" },
       { href: "/packages/care-plan", label: "Care Plan (AMC + hosting)" },
     ],
-    ctaLabel: "Talk to Binary Quest about Enterprise",
+    ctaLabel: "Talk about Enterprise",
   },
   {
     slug: "care-plan",
@@ -186,7 +186,7 @@ export const packages: OdooPackage[] = [
       { href: "/implementation-guide", label: "Implementation guide" },
       { href: "/contact?interest=talk-to-specialist&package=care-plan", label: "Request care-plan consultation" },
     ],
-    ctaLabel: "Talk to Binary Quest about Care Plan",
+    ctaLabel: "Talk about Care Plan",
   },
 ];
 

@@ -5,9 +5,9 @@ import { FeatureRows, PageIntro } from "@/components/visual-ui";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About / Who runs Odoo Bangladesh",
+  title: "About Odoo Bangladesh",
   description:
-    "Odoo Bangladesh is an independent educational portal for Odoo ERP in Bangladesh, operated by Binary Quest Limited. Learn how the site relates to Binary Quest and ERP Bangladesh.",
+    "Odoo Bangladesh is an independent educational community platform for Odoo ERP in Bangladesh. Guides, training, packages, and consultation paths — not affiliated with Odoo S.A.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,23 +19,14 @@ export default function AboutPage() {
           <SiteLogo variant="stacked" className="h-20 w-auto sm:h-24" />
         </div>
         <PageIntro
-          eyebrow="Operator disclosure"
-          title="Who runs this portal"
+          eyebrow="Community platform"
+          title="About this portal"
           description={
             <>
-              Odoo Bangladesh is a community-style educational site for people
-              and businesses exploring Odoo ERP in Bangladesh. It is operated by{" "}
-              <a
-                className="btn-tertiary"
-                href={siteConfig.operator.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {siteConfig.operator.name}
-              </a>
-              , an Odoo implementation partner. We keep an educational tone for
-              trust; commercial delivery is handled by Binary Quest, not
-              presented as a different company.
+              Odoo Bangladesh is an independent community-style educational site
+              for people and businesses exploring Odoo ERP in Bangladesh. We keep
+              an educational tone for trust. This portal is not affiliated with
+              Odoo S.A.
             </>
           }
         />
@@ -82,12 +73,12 @@ export default function AboutPage() {
                   { icon: "shield", title: "Not affiliated with Odoo S.A." },
                   {
                     icon: "alert",
-                    title: "Not a substitute for Binary Quest’s corporate site",
+                    title: "Not an official Odoo channel or sales storefront",
                   },
                   {
                     icon: "alert",
                     title:
-                      "Not the place for broad “what is ERP” education (that is ERP Bangladesh)",
+                      "Not the place for broad “what is ERP” education (see ERP Bangladesh for that)",
                   },
                 ]}
               />
@@ -96,7 +87,7 @@ export default function AboutPage() {
 
           <section className="card-standard p-6">
             <h2 className="font-display text-lg font-semibold text-ink">
-              How the three domains work together
+              Related resources
             </h2>
             <div className="mt-4">
               <FeatureRows
@@ -105,22 +96,7 @@ export default function AboutPage() {
                     icon: "layers",
                     title: "odoobangladesh.com",
                     description:
-                      "Odoo education, SEO, packages, training, and consultation MQLs",
-                  },
-                  {
-                    icon: "link",
-                    title: (
-                      <a
-                        href={siteConfig.sisterSites.binaryquest.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-tertiary"
-                      >
-                        binaryquest.com
-                      </a>
-                    ),
-                    description:
-                      "Company credibility, full case studies, careers",
+                      "Odoo education, SEO, packages, training, and consultation paths",
                   },
                   {
                     icon: "link",
@@ -147,14 +123,14 @@ export default function AboutPage() {
               Contact
             </h2>
             <p className="mt-2 text-sm leading-6 text-ink-muted">
-              For ERP consultation and implementation:{" "}
+              For ERP consultation and learning questions:{" "}
               <a
                 className="btn-tertiary"
-                href={`mailto:${siteConfig.operator.email}`}
+                href={`mailto:${siteConfig.contactEmail}`}
               >
-                {siteConfig.operator.email}
+                {siteConfig.contactEmail}
               </a>
-              , {siteConfig.operator.phone}, or WhatsApp via the site button.
+              , or WhatsApp via the site button.
             </p>
           </section>
         </div>

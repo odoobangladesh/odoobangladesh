@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AudienceSwitcher } from "@/components/audience-switcher";
+import { CatalogHashScroll } from "@/components/catalog-hash-scroll";
 import { HubCatalog, type HubCatalogItem } from "@/components/hub-catalog";
 import { MetricStrip } from "@/components/metric-strip";
 import { NewsletterCard } from "@/components/newsletter-card";
@@ -17,6 +18,7 @@ import {
   type Collection,
 } from "@/lib/content";
 import { LEARNING_PORTAL_DESTINATIONS } from "@/lib/portal-destinations";
+import { SurfaceShell } from "@/components/surface-shell";
 
 export const metadata: Metadata = {
   title: "Odoo Learning Center (Bangladesh)",
@@ -36,7 +38,17 @@ const HUB_COLLECTIONS: Collection[] = [
   "resources",
 ];
 
-export default async function LearningCenterPage() {
+export default async function LearningCenterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const rawQ = params.q;
+  const initialQuery = (
+    Array.isArray(rawQ) ? rawQ[0] : rawQ
+  )?.trim() ?? "";
+
   const [functional, technical, resources, blog, industries, allDocs] =
     await Promise.all([
       listDocs("training-functional"),
@@ -69,7 +81,7 @@ export default async function LearningCenterPage() {
   const latestBlog = blog.slice(0, 3);
 
   return (
-    <div>
+    <SurfaceShell surface="learn">
       <ScrollReveal />
       <section className="site-container section-y">
         <div data-reveal>
@@ -295,6 +307,7 @@ export default async function LearningCenterPage() {
         </div>
 
         <div data-reveal className="mt-12" id="browse-catalog">
+          <CatalogHashScroll force={Boolean(initialQuery)} />
           <h2 className="font-display text-[length:var(--text-h2)] font-semibold tracking-[var(--tracking-h2)] text-ink">
             Browse all resources
           </h2>
@@ -303,8 +316,10 @@ export default async function LearningCenterPage() {
           </p>
           <div className="mt-6">
             <HubCatalog
+              key={initialQuery || "all"}
               items={catalogItems}
               collections={catalogCollections}
+              initialQuery={initialQuery}
             />
           </div>
         </div>
@@ -402,6 +417,6 @@ export default async function LearningCenterPage() {
           <NewsletterCard />
         </div>
       </section>
-    </div>
+    </SurfaceShell>
   );
 }

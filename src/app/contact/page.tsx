@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
+import { ServiceDisclosure } from "@/components/operator-disclosure";
+import { SurfaceShell } from "@/components/surface-shell";
 import { PageIntro, StepRail } from "@/components/visual-ui";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Request ERP Consultation",
   description:
-    "Request an Odoo ERP consultation in Bangladesh. Forms tag source as odoobangladesh.com and route qualified interest to Binary Quest.",
+    "Request an Odoo ERP consultation in Bangladesh. Share your context; our team reviews and replies with clear next steps.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="commercial" className="site-container section-y">
       <div className="grid gap-8 md:grid-cols-12">
         <div className="md:col-span-6">
           <PageIntro
@@ -28,30 +30,18 @@ export default function ContactPage() {
                 ariaLabel="What happens next"
                 steps={[
                   {
-                    title:
-                      "Your submission is stored with source = odoobangladesh.com",
+                    title: "Your submission is stored securely for follow-up",
                   },
                   {
                     title:
                       "UTM and page path are kept for advertising attribution",
                   },
                   {
-                    title: "Binary Quest reviews commercial fit and budget",
+                    title: "Our team reviews commercial fit and budget",
                   },
                   {
-                    title: (
-                      <>
-                        Full case studies live on{" "}
-                        <a
-                          className="btn-tertiary"
-                          href={siteConfig.sisterSites.binaryquest.url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          binaryquest.com
-                        </a>
-                      </>
-                    ),
+                    title:
+                      "We reply with next steps — education first, consultation optional",
                   },
                 ]}
               />
@@ -65,11 +55,16 @@ export default function ContactPage() {
             </Link>
             .
           </div>
+          <ServiceDisclosure className="mt-4" />
         </div>
-        <div className="md:col-span-6">
+        <div className="md:col-span-6 contact-form-panel">
           <InquiryForm />
+          <p className="mt-3 text-sm leading-6 text-ink-muted">
+            Enquiries go to {siteConfig.operator.name}. Expect a reply with
+            clear next steps—education first, consultation optional.
+          </p>
         </div>
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

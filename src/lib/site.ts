@@ -4,10 +4,14 @@ export const siteConfig = {
   domain: "odoobangladesh.com",
   siteUrl: "https://odoobangladesh.com",
   description:
-    "Bangladesh’s independent Odoo ERP learning and demand portal: implementation guides, industry pages, training, packages, and consultation paths that connect qualified interest to Binary Quest.",
+    "Bangladesh’s independent Odoo ERP learning and community portal: implementation guides, industry pages, training, packages, and consultation paths.",
   contactEmail: "hello@odoobangladesh.com",
   /** Practice CRM lead source tag required by the 2027 domain strategy. */
   leadSource: "odoobangladesh.com",
+  /**
+   * Operator config. Direction C §4 requires the legal name in the footer and
+   * on package / consultation / lead pages; keep sister-site URLs out of nav.
+   */
   operator: {
     name: "Binary Quest Limited",
     url: "https://www.binaryquest.com/",
@@ -24,7 +28,7 @@ export const siteConfig = {
     binaryquest: {
       label: "Binary Quest",
       url: "https://www.binaryquest.com/",
-      purpose: "Company, case studies, careers, and Odoo practice credibility",
+      purpose: "Internal sister brand — not linked from public UI",
     },
     erpbangladesh: {
       label: "ERP Bangladesh",

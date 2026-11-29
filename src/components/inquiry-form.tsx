@@ -43,7 +43,7 @@ type Interest =
 const INTERESTS: { value: Interest; label: string }[] = [
   { value: "erp-assessment", label: "Free ERP assessment" },
   { value: "implementation-guidance", label: "Implementation guidance" },
-  { value: "talk-to-specialist", label: "Talk to Binary Quest" },
+  { value: "talk-to-specialist", label: "Talk to a specialist" },
   { value: "care-plan", label: "Care Plan / AMC" },
   { value: "company-training", label: "Company training" },
   { value: "functional-training", label: "Functional training (individual)" },
@@ -187,9 +187,9 @@ function InquiryFormFields({
         <div className="text-sm font-semibold text-ink">
           Request ERP consultation
         </div>
-        <p className="mt-1 text-sm text-ink-muted">
-          Educational portal first. Qualified business interest is routed to
-          Binary Quest with source tagged as odoobangladesh.com.
+        <p className="mt-1 text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink-muted">
+          Educational portal first. Enquiries go to Binary Quest Limited; they
+          review business requests and reply with clear next steps.
         </p>
 
         <div className="mt-5 grid gap-3">
@@ -359,15 +359,15 @@ function InquiryFormFields({
                 className="success-check-path"
               />
             </svg>
-            Received. Business enquiries go to Binary Quest; learners get
-            resources and training guidance.
+            Received. We will review your enquiry and reply with next steps.
+            Learners get resources and training guidance.
           </p>
         ) : null}
         {status === "error" ? (
           <p className="form-error mt-3 flex items-start gap-2 text-xs text-ink">
             <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-accent" />
             Something went wrong. Please try again or email{" "}
-            {`info@binaryquest.com`}.
+            {`hello@odoobangladesh.com`}.
           </p>
         ) : null}
       </form>
