@@ -394,7 +394,7 @@ export default function ImplementationGuidePage() {
             ].map((link) => (
               <Link
                 key={link.href}
-                className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-brand"
+                className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-accent-deep"
                 href={link.href}
               >
                 <span>{link.label}</span>

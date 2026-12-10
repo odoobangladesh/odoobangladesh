@@ -131,7 +131,7 @@ export default async function PackageDetailPage({
                 {pkg.relatedIndustries.map((l) => (
                   <li key={l.href}>
                     <Link
-                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-brand"
+                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-accent-deep"
                       href={l.href}
                     >
                       <span>{l.label}</span>
@@ -155,7 +155,7 @@ export default async function PackageDetailPage({
                 {pkg.relatedGuides.map((l) => (
                   <li key={l.href}>
                     <Link
-                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-brand"
+                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-accent-deep"
                       href={l.href}
                     >
                       <span>{l.label}</span>

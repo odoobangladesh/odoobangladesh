@@ -7,6 +7,7 @@ import BlurText from "@/components/react-bits/BlurText/BlurText";
 import FadeContent from "@/components/react-bits/FadeContent/FadeContent";
 import { CtaSpark } from "@/components/cta-spark";
 import { DecisionOrb } from "@/components/decision-orb";
+import { brandHeroAuroraStops } from "@/lib/brand";
 
 const Aurora = dynamic(
   () => import("@/components/react-bits/Aurora/Aurora"),
@@ -71,20 +72,20 @@ export function LandingHero({
       {!reduced ? (
         <div className="landing-hero-fx" aria-hidden="true">
           <Aurora
-            colorStops={["#14211D", "#0B5D4B", "#E8A33D", "#F7F5EF"]}
+            colorStops={[...brandHeroAuroraStops]}
             direction="top"
             lightMode
             mouseInteraction
             intro
             layers={2}
-            amplitude={1.15}
-            blend={0.62}
-            speed={0.7}
-            height={0.52}
-            scale={1.05}
-            glow={0.75}
-            brightness={1.15}
-            opacity={0.9}
+            amplitude={0.95}
+            blend={0.48}
+            speed={0.65}
+            height={0.48}
+            scale={1.02}
+            glow={0.55}
+            brightness={1}
+            opacity={0.82}
             className="h-full w-full"
           />
         </div>

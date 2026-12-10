@@ -9,7 +9,7 @@ export const siteConfig = {
   /** Practice CRM lead source tag required by the 2027 domain strategy. */
   leadSource: "odoobangladesh.com",
   /**
-   * Operator config. Primary brand book §6 requires the legal name in the footer and
+   * Operator config. Direction C guidelines §4 require the legal name in the footer and
    * on package / consultation / lead pages; keep sister-site URLs out of nav.
    */
   operator: {

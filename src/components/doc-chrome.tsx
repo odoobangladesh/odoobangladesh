@@ -87,7 +87,7 @@ export function DocToc({ items }: { items: TocItem[] }) {
                   item.level === 3 ? "pl-3" : ""
                 } ${
                   activeId === item.id
-                    ? "font-medium text-brand"
+                    ? "font-medium text-accent-deep"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >

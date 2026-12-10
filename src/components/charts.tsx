@@ -311,7 +311,7 @@ export function GroupedBars({
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="text-sm font-semibold text-ink hover:text-brand"
+                  className="text-sm font-semibold text-ink hover:text-accent-deep"
                 >
                   {item.label}
                 </Link>

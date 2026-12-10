@@ -6,10 +6,18 @@ const LOGO = {
   primary: brandAsset(brandKit.logo.lockupPrimary),
   primaryReversed: brandAsset(brandKit.logo.lockupReversed),
   primaryMono: brandAsset(brandKit.logo.lockupMono),
+  primaryMonoWhite: brandAsset(brandKit.logo.lockupMonoWhite),
+  stacked: brandAsset(brandKit.logo.lockupStacked),
+  stackedReversed: brandAsset(brandKit.logo.lockupStackedReversed),
+  wordmark: brandAsset(brandKit.logo.wordmark),
+  wordmarkReversed: brandAsset(brandKit.logo.wordmarkReversed),
+  wordmarkMono: brandAsset(brandKit.logo.wordmarkMono),
   symbol: brandAsset(brandKit.logo.symbol),
   symbolReversed: brandAsset(brandKit.logo.symbolReversed),
   symbolMono: brandAsset(brandKit.logo.symbolMono),
+  symbolMonoWhite: brandAsset(brandKit.logo.symbolMonoWhite),
   badge: brandAsset(brandKit.logo.symbolBadge),
+  symbolBold: brandAsset(brandKit.logo.symbolBold),
 } as const;
 
 export type SiteLogoVariant =
@@ -22,7 +30,7 @@ export type SiteLogoTone = "color" | "monoGreen" | "monoBlack" | "onDark";
 
 type SiteLogoProps = {
   variant?: SiteLogoVariant;
-  /** `onDark` → reversed lockup on Ink; mono-white uses reversed symbol on coloured panels. */
+  /** `onDark` → reversed lockup on Ink; mono-white on coloured panels. */
   tone?: SiteLogoTone;
   priority?: boolean;
   className?: string;
@@ -32,18 +40,18 @@ type SiteLogoProps = {
 };
 
 const INTRINSIC: Record<SiteLogoVariant, { width: number; height: number }> = {
-  horizontal: { width: 400, height: 100 },
+  horizontal: { width: 434, height: 116 },
   icon: { width: 56, height: 56 },
-  wordmark: { width: 400, height: 100 },
-  stacked: { width: 96, height: 96 },
+  wordmark: { width: 320, height: 116 },
+  stacked: { width: 200, height: 200 },
 };
 
-/** Full lockup min ~120px wide; symbol alone min 16px (use badge below ~120px). */
+/** Full lockup min ~120px wide; symbol alone min 24px (use badge below ~120px). */
 const DEFAULT_CLASS: Record<SiteLogoVariant, string> = {
   horizontal: "h-9 w-auto min-w-[120px] sm:h-10",
   icon: "h-9 w-9 sm:h-10 sm:w-10",
   wordmark: "h-9 w-auto min-w-[120px] sm:h-10",
-  stacked: "h-20 w-20 sm:h-24 sm:w-24",
+  stacked: "h-20 w-auto sm:h-24",
 };
 
 function resolveSrc(
@@ -57,30 +65,29 @@ function resolveSrc(
   const darkReversed = onDark && !monoOnDark;
   const darkMono = onDark && monoOnDark;
 
-  if (variant === "horizontal" || variant === "wordmark") {
+  if (variant === "horizontal") {
     if (darkReversed) return LOGO.primaryReversed;
-    if (darkMono) return LOGO.primaryReversed;
+    if (darkMono) return LOGO.primaryMonoWhite;
     if (monoInk) return LOGO.primaryMono;
     return LOGO.primary;
   }
-  if (variant === "icon" || variant === "stacked") {
+  if (variant === "wordmark") {
+    if (darkReversed || darkMono) return LOGO.wordmarkReversed;
+    if (monoInk) return LOGO.wordmarkMono;
+    return LOGO.wordmark;
+  }
+  if (variant === "stacked") {
+    if (darkReversed || darkMono) return LOGO.stackedReversed;
+    if (monoInk) return LOGO.primaryMono;
+    return LOGO.stacked;
+  }
+  if (variant === "icon") {
     if (darkReversed || darkMono) return LOGO.symbolReversed;
     if (monoInk) return LOGO.symbolMono;
-    if (boldIcon) return LOGO.badge;
+    if (boldIcon) return LOGO.symbolBold;
     return LOGO.symbol;
   }
   return LOGO.badge;
-}
-
-function Wordmark({ onDark }: { onDark: boolean }) {
-  return (
-    <span
-      className={`font-display text-[length:var(--text-h2)] font-bold leading-[var(--leading-h2)] tracking-[var(--tracking-h1)] ${onDark ? "text-white" : "text-ink"}`}
-    >
-      <span className="block">Odoo</span>
-      <span className="block">Bangladesh</span>
-    </span>
-  );
 }
 
 export function SiteLogo({
@@ -92,37 +99,6 @@ export function SiteLogo({
   boldIcon = false,
   monoOnDark = false,
 }: SiteLogoProps) {
-  const onDark = tone === "onDark";
-
-  if (variant === "wordmark") {
-    return (
-      <span className={className?.trim() || "inline-flex"}>
-        <Wordmark onDark={onDark} />
-      </span>
-    );
-  }
-
-  if (variant === "stacked") {
-    const symbol = resolveSrc(variant, tone, boldIcon, monoOnDark);
-    return (
-      <span
-        className={`inline-flex flex-col items-start gap-3 ${className?.trim() ?? ""}`.trim()}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- brand symbol SVG */}
-        <img
-          src={symbol}
-          alt=""
-          width={56}
-          height={56}
-          decoding="async"
-          draggable={false}
-          className="h-14 w-14"
-        />
-        <Wordmark onDark={onDark} />
-      </span>
-    );
-  }
-
   const size = INTRINSIC[variant];
   const src = resolveSrc(variant, tone, boldIcon, monoOnDark);
   const sizing = className?.trim() ? className.trim() : DEFAULT_CLASS[variant];

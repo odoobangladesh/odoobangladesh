@@ -164,7 +164,7 @@ export function PhaseTimeline({
               ) : null}
             </div>
             <div className="phase-timeline-content min-w-0">
-              <div className="text-xs font-medium text-brand">
+              <div className="text-xs font-medium text-accent-deep">
                 Phase {i + 1}
               </div>
               <h2 className="mt-1 font-display text-lg font-semibold text-ink md:text-xl">

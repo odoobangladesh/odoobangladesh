@@ -77,7 +77,7 @@ export default async function FunctionalTrainingPage() {
               {topics.map((t) => (
                 <Link
                   key={t.slug}
-                  className="group flex items-center justify-between border-b border-line py-3 text-sm text-ink last:border-b-0 hover:text-brand"
+                  className="group flex items-center justify-between border-b border-line py-3 text-sm text-ink last:border-b-0 hover:text-accent-deep"
                   href={`/training/functional/${t.slug}`}
                 >
                   <span>{t.title}</span>

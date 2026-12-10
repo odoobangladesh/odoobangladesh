@@ -10,28 +10,28 @@ export type AudienceTab = {
   links: { href: string; title: string; description: string; icon?: IconKey }[];
 };
 
-/** Path colours: Business = mist, Professional = green, Developer = marigold. */
+/** Path colours (Direction C §6.2): Business = turquoise, Professional = vermilion, Developer = yellow. */
 const PATH_STYLE: Record<
   string,
   { selected: string; idle: string }
 > = {
   business: {
-    selected: "border-brand/30 bg-surface-sunken text-ink",
-    idle: "border-line bg-surface text-ink hover:border-brand/25",
+    selected: "border-path-business bg-path-business text-ink",
+    idle: "border-line bg-surface text-ink hover:border-path-business",
   },
   professional: {
-    selected: "border-brand bg-brand text-on-brand",
-    idle: "border-line bg-surface text-ink hover:border-brand",
+    selected: "border-path-professional bg-path-professional text-on-brand",
+    idle: "border-line bg-surface text-ink hover:border-path-professional",
   },
   developer: {
-    selected: "border-accent-gold bg-accent-gold text-ink",
-    idle: "border-line bg-surface text-ink hover:border-accent-gold",
+    selected: "border-path-developer bg-path-developer text-ink",
+    idle: "border-line bg-surface text-ink hover:border-path-developer",
   },
 };
 
 const DEFAULT_PATH = {
-  selected: "border-brand/30 bg-surface-sunken text-ink",
-  idle: "border-line bg-surface text-ink hover:border-brand/25",
+  selected: "border-path-business bg-path-business text-ink",
+  idle: "border-line bg-surface text-ink hover:border-path-business",
 };
 
 /** Tabbed audience map with directory rows — no square card grid. */

@@ -28,7 +28,7 @@ export default async function BanglaIndexPage() {
               href={doc.path}
               className="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between"
             >
-              <span className="font-display text-lg font-semibold text-ink group-hover:text-brand">
+              <span className="font-display text-lg font-semibold text-ink group-hover:text-accent-deep">
                 {doc.title}
               </span>
               <span className="text-xs text-ink-muted">

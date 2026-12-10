@@ -34,7 +34,7 @@ export default function UnsubscribePage() {
         <p>
           <a
             href={mail}
-            className="font-medium text-brand underline underline-offset-4"
+            className="font-medium text-accent-deep underline underline-offset-4"
           >
             Email {siteConfig.contactEmail}
           </a>
@@ -47,7 +47,7 @@ export default function UnsubscribePage() {
           Prefer to keep learning? Return to the{" "}
           <Link
             href="/learning-center"
-            className="font-medium text-brand underline underline-offset-4"
+            className="font-medium text-accent-deep underline underline-offset-4"
           >
             Learning Center
           </Link>

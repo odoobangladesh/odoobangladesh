@@ -102,7 +102,7 @@ export default async function BanglaMirrorPage({
           </ol>
         </nav>
         <header className="mt-4">
-          <p className="text-xs font-medium text-brand">বাংলা সারাংশ</p>
+          <p className="text-xs font-medium text-accent-deep">বাংলা সারাংশ</p>
           <h1 className="mt-2 font-display text-[length:var(--text-h1)] font-bold tracking-[var(--tracking-h1)] text-ink">
             {doc.title}
           </h1>
@@ -113,7 +113,7 @@ export default async function BanglaMirrorPage({
             সম্পূর্ণ গভীরতা:{" "}
             <Link
               href={doc.enPath}
-              className="font-medium text-brand hover:underline"
+              className="font-medium text-accent-deep hover:underline"
             >
               English full guide
             </Link>
@@ -131,7 +131,7 @@ export default async function BanglaMirrorPage({
           <div className="font-medium text-ink">ভাষা</div>
           <ul className="mt-3 grid gap-2">
             <li>
-              <Link href={doc.enPath} className="hover:text-brand hover:underline">
+              <Link href={doc.enPath} className="hover:text-accent-deep hover:underline">
                 English
               </Link>
             </li>

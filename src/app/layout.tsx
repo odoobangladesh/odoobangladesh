@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Anek_Bangla,
   Hind_Siliguri,
+  Noto_Sans,
   Noto_Sans_Bengali,
-  Plus_Jakarta_Sans,
+  Poppins,
 } from "next/font/google";
 import { brandColors } from "@/lib/brand";
 import "./globals.css";
@@ -16,10 +18,24 @@ import { SiteJsonLd } from "@/components/site-jsonld";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { siteConfig } from "@/lib/site";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["700"],
+  display: "swap",
+});
+
+const notoSans = Noto_Sans({
+  variable: "--font-noto-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const anekBangla = Anek_Bangla({
+  variable: "--font-anek-bangla",
+  subsets: ["bengali"],
+  weight: ["700"],
   display: "swap",
 });
 
@@ -43,7 +59,7 @@ const defaultOgQuery = new URLSearchParams({
 }).toString();
 
 export const viewport: Viewport = {
-  themeColor: brandColors.green,
+  themeColor: brandColors.vermilionDeep,
 };
 
 export const metadata: Metadata = {
@@ -55,7 +71,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   alternates: { canonical: "/" },
-  // Icons: app/icon.svg, favicon.ico, apple-icon.png (Primary brand kit)
+  // Icons: app/icon.svg, favicon.ico, apple-icon.png (Rickshaw kit-c)
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -87,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
+      className={`${poppins.variable} ${notoSans.variable} ${anekBangla.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg text-ink">
         {/* No-JS: keep motion targets visible when CSS assumes `.js` is present. */}

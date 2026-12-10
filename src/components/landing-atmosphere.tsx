@@ -43,8 +43,8 @@ export function LandingAtmosphere({
         <div className="landing-band-fx" aria-hidden="true">
           {variant === "threads" ? (
             <Threads
-              color="#0B5D4B"
-              accentColor="#E8A33D"
+              color="#11A5A0"
+              accentColor="#F7C23E"
               amplitude={0.55}
               distance={0.25}
               enableMouseInteraction
@@ -60,7 +60,7 @@ export function LandingAtmosphere({
             />
           ) : (
             <RippleGrid
-              color="#0B5D4B"
+              color="#11A5A0"
               variant="dots"
               cellSize={28}
               lineWidth={1}

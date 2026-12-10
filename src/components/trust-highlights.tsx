@@ -34,7 +34,7 @@ export function TrustHighlights({
                   <span className="directory-row-meta">{meta}</span>
                 </span>
                 <span className="directory-row-desc">{item.summary}</span>
-                <span className="mt-2 block text-sm font-medium text-brand">
+                <span className="mt-2 block text-sm font-medium text-accent-deep">
                   {item.cta}
                 </span>
               </span>
