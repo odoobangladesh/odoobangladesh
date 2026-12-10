@@ -71,7 +71,7 @@ export function LandingHero({
       {!reduced ? (
         <div className="landing-hero-fx" aria-hidden="true">
           <Aurora
-            colorStops={["#084A3C", "#0B5D4B", "#E8A33D", "#F7F5EF"]}
+            colorStops={["#084A3C", "#0B5D4B", "#E8A33D"]}
             direction="top"
             lightMode
             mouseInteraction
