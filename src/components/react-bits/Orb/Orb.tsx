@@ -247,7 +247,7 @@ const link = (gl: WebGL2RenderingContext): Program | null => {
 };
 
 const Orb = ({
-  colors = ['#9c43fe', '#4cc2e9', '#101499'],
+  colors = ['#17305C', '#F2B134', '#E3E8F1'],
   hue = 0,
   backgroundColor = '#000000',
   size = 1,
@@ -276,7 +276,7 @@ const Orb = ({
   const wakeRef = useRef<(() => void) | null>(null);
   const palette: string[] = Array.isArray(colors) ? colors : [];
   const settings: Settings = {
-    colors: [palette[0] ?? '#9c43fe', palette[1] ?? palette[0] ?? '#4cc2e9', palette[2] ?? '#101499'].map(String),
+    colors: [palette[0] ?? '#17305C', palette[1] ?? palette[0] ?? '#F2B134', palette[2] ?? '#E3E8F1'].map(String),
     hue,
     backgroundColor: String(backgroundColor),
     size: clamp(size, 0.1, 3),

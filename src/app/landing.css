@@ -12,22 +12,17 @@
   display: flex;
   align-items: center;
   padding-block: clamp(3.5rem, 8vw, 6.5rem);
-  /* Brand washes only: #11A5A0, #F7C23E, #D7402B — cream base for type contrast */
+  /* Paper field, Navy wash, Saffron spark. */
   background:
     radial-gradient(
-      ellipse 105% 58% at 54% 10%,
-      color-mix(in srgb, var(--accent) 22%, transparent),
-      transparent 68%
+      ellipse 90% 55% at 82% 0%,
+      color-mix(in srgb, var(--brand) 18%, transparent),
+      transparent 70%
     ),
     radial-gradient(
-      ellipse 72% 52% at 78% 32%,
-      color-mix(in srgb, var(--accent-gold) 20%, transparent),
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 68% 50% at 18% 52%,
-      color-mix(in srgb, var(--brand-bright) 17%, transparent),
-      transparent 62%
+      ellipse 42% 34% at 10% 16%,
+      color-mix(in srgb, var(--accent) 32%, transparent),
+      transparent 64%
     ),
     var(--bg);
 }
@@ -76,7 +71,7 @@
   font-weight: 700;
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .landing-headline {
@@ -85,7 +80,7 @@
   font-weight: 700;
   line-height: var(--leading-h1);
   letter-spacing: var(--tracking-h1);
-  color: var(--ink);
+  color: var(--brand);
   max-width: 22ch;
 }
 
@@ -446,11 +441,11 @@ a.decision-hub-core:focus-visible {
   background: var(--surface-sunken);
 }
 
-/* Direction C path fills (§6.2): Business turquoise, Professional vermilion, Developer yellow */
+/* Direction A paths: Business Navy, Professional Ink, Developer Saffron (Ink text). */
 .audience-dial-btn[data-path="business"][aria-pressed="true"] {
   border-color: var(--path-business);
   background: var(--path-business);
-  color: var(--ink);
+  color: var(--on-brand);
 }
 
 .audience-dial-btn[data-path="professional"][aria-pressed="true"] {

@@ -316,7 +316,7 @@ export default function PricingGuidePage() {
           </p>
         </section>
 
-        <div className="mt-10 rounded-[var(--radius-panel)] bg-brand-deep p-6 text-on-brand md:p-8">
+        <div className="mt-10 rounded-[var(--radius-panel)] bg-brand p-6 text-on-brand md:p-8">
           <div className="font-medium">Next steps</div>
           <p className="mt-1 text-sm text-brand-tint">
             Use the checklist to describe scope. A consultation, if you want one,

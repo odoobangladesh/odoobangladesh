@@ -4,32 +4,25 @@ import { brandColors } from "@/lib/brand";
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";
 
-/** Rickshaw rosette — matches Direction C symbol in the logo kit. */
-function RickshawRosette({ size = 48 }: { size?: number }) {
+/** Reversed Direction A mark on Navy. The ও is omitted here because the OG renderer has no Bangla font. */
+function DirectionAMark({ size = 72 }: { size?: number }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 56 56"
+      viewBox="0 0 96 96"
       aria-hidden
       style={{ flex: "none" }}
     >
-      <g transform="translate(28 28)">
-        <ellipse rx={7} ry={20} fill={brandColors.vermilion} />
-        <ellipse
-          rx={7}
-          ry={20}
-          fill={brandColors.turquoise}
-          transform="rotate(60)"
-        />
-        <ellipse
-          rx={7}
-          ry={20}
-          fill={brandColors.yellow}
-          transform="rotate(120)"
-        />
-        <circle r={6} fill={brandColors.white} />
-      </g>
+      <circle cx={48} cy={48} r={48} fill={brandColors.white} />
+      <circle
+        cx={48}
+        cy={48}
+        r={44.7}
+        fill="none"
+        stroke={brandColors.saffron}
+        strokeWidth={6.5}
+      />
     </svg>
   );
 }
@@ -54,7 +47,7 @@ export function renderOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          background: brandColors.ink,
+          background: brandColors.navy,
           color: brandColors.white,
           fontFamily: "system-ui, sans-serif",
         }}
@@ -63,13 +56,13 @@ export function renderOgImage({
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 16,
-            fontSize: 28,
+            gap: 18,
+            fontSize: 32,
             fontWeight: 700,
             letterSpacing: "-0.02em",
           }}
         >
-          <RickshawRosette size={48} />
+          <DirectionAMark size={72} />
           Odoo Bangladesh
         </div>
 
@@ -80,8 +73,8 @@ export function renderOgImage({
               alignSelf: "flex-start",
               padding: "8px 16px",
               borderRadius: 999,
-              background: brandColors.turquoiseDeep,
-              color: brandColors.white,
+              background: brandColors.saffron,
+              color: brandColors.ink,
               fontSize: 22,
               fontWeight: 600,
             }}
@@ -93,7 +86,7 @@ export function renderOgImage({
               fontSize: safeTitle.length > 70 ? 48 : 58,
               fontWeight: 700,
               lineHeight: 1.15,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               maxWidth: 980,
             }}
           >
@@ -106,7 +99,7 @@ export function renderOgImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: brandColors.cream,
+            color: brandColors.paper,
             fontSize: 22,
           }}
         >

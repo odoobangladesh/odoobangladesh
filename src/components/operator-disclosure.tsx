@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/site";
 
-/** Public Odoo independence chip — Direction C guidelines §4. */
+/** Public Odoo independence chip. */
 export function DisclosureChip({ className = "" }: { className?: string }) {
   return (
     <p
@@ -11,7 +11,7 @@ export function DisclosureChip({ className = "" }: { className?: string }) {
   );
 }
 
-/** Footer legal line — operator + trademark (Direction C guidelines §4). */
+/** Footer legal line — operator + trademark (Direction A §6). */
 export function FooterDisclosure({ className = "" }: { className?: string }) {
   return (
     <p
@@ -22,7 +22,7 @@ export function FooterDisclosure({ className = "" }: { className?: string }) {
   );
 }
 
-/** Package / consultation / lead pages — services operator (Direction C guidelines §4). */
+/** Package / consultation / lead pages — services operator (Direction A §6). */
 export function ServiceDisclosure({ className = "" }: { className?: string }) {
   return (
     <p

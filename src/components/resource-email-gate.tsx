@@ -120,7 +120,7 @@ export function ResourceEmailGate({
         </button>
       </form>
       {status === "error" ? (
-        <p className="form-error mt-3 text-xs text-accent">
+        <p className="form-error mt-3 text-xs text-ink">
           Something went wrong. Please try again.
         </p>
       ) : null}

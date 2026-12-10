@@ -366,7 +366,7 @@ function InquiryFormFields({
         ) : null}
         {status === "error" ? (
           <p className="form-error mt-3 flex items-start gap-2 text-xs text-ink">
-            <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-accent" />
+            <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-ink" />
             Something went wrong. Please try again or email{" "}
             {`hello@odoobangladesh.com`}.
           </p>

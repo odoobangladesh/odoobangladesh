@@ -1,37 +1,16 @@
 import Link from "next/link";
-import { brandAsset, brandKit } from "@/lib/brand";
+import { brandColors } from "@/lib/brand";
 import { siteConfig } from "@/lib/site";
 
-const LOGO = {
-  primary: brandAsset(brandKit.logo.lockupPrimary),
-  primaryReversed: brandAsset(brandKit.logo.lockupReversed),
-  primaryMono: brandAsset(brandKit.logo.lockupMono),
-  primaryMonoWhite: brandAsset(brandKit.logo.lockupMonoWhite),
-  stacked: brandAsset(brandKit.logo.lockupStacked),
-  stackedReversed: brandAsset(brandKit.logo.lockupStackedReversed),
-  wordmark: brandAsset(brandKit.logo.wordmark),
-  wordmarkReversed: brandAsset(brandKit.logo.wordmarkReversed),
-  wordmarkMono: brandAsset(brandKit.logo.wordmarkMono),
-  symbol: brandAsset(brandKit.logo.symbol),
-  symbolReversed: brandAsset(brandKit.logo.symbolReversed),
-  symbolMono: brandAsset(brandKit.logo.symbolMono),
-  symbolMonoWhite: brandAsset(brandKit.logo.symbolMonoWhite),
-  badge: brandAsset(brandKit.logo.symbolBadge),
-  symbolBold: brandAsset(brandKit.logo.symbolBold),
-} as const;
-
-export type SiteLogoVariant =
-  | "horizontal"
-  | "icon"
-  | "wordmark"
-  | "stacked";
+export type SiteLogoVariant = "horizontal" | "icon" | "wordmark" | "stacked";
 
 export type SiteLogoTone = "color" | "monoGreen" | "monoBlack" | "onDark";
 
 type SiteLogoProps = {
   variant?: SiteLogoVariant;
-  /** `onDark` → reversed lockup on Ink; mono-white on coloured panels. */
+  /** `onDark` → reversed lockup for Navy. One-colour tones drop the saffron ring. */
   tone?: SiteLogoTone;
+  /** Inline mark does not fetch. Accepted so existing call sites stay valid. */
   priority?: boolean;
   className?: string;
   decorative?: boolean;
@@ -39,83 +18,227 @@ type SiteLogoProps = {
   monoOnDark?: boolean;
 };
 
+type MarkTone = "primary" | "reversed" | "mono";
+
+const TONE = {
+  primary: {
+    disc: brandColors.navy,
+    ring: brandColors.saffron,
+    letter: brandColors.white,
+    word: brandColors.ink,
+    showRing: true,
+  },
+  reversed: {
+    disc: brandColors.white,
+    ring: brandColors.saffron,
+    letter: brandColors.navy,
+    word: brandColors.white,
+    showRing: true,
+  },
+  mono: {
+    disc: brandColors.ink,
+    ring: "none",
+    letter: brandColors.paper,
+    word: brandColors.ink,
+    showRing: false,
+  },
+} as const;
+
+const LATIN_FAMILY = "var(--font-jakarta), Inter, system-ui, sans-serif";
+const BANGLA_FAMILY =
+  "var(--font-hind), var(--font-noto-bengali), 'Noto Sans Bengali', sans-serif";
+
+function resolveTone(tone: SiteLogoTone): MarkTone {
+  if (tone === "onDark") return "reversed";
+  if (tone === "monoBlack" || tone === "monoGreen") return "mono";
+  return "primary";
+}
+
+/** Navy disc, saffron ring, Hind Siliguri ও. Matches the Direction A mark.svg geometry. */
+function Mark({ tone, size = 96 }: { tone: MarkTone; size?: number }) {
+  const paint = TONE[tone];
+  const r = size / 2;
+  return (
+    <g>
+      <circle cx={r} cy={r} r={r} fill={paint.disc} />
+      {paint.showRing ? (
+        <circle
+          cx={r}
+          cy={r}
+          r={size * (44.7 / 96)}
+          fill="none"
+          stroke={paint.ring}
+          strokeWidth={size * (6.5 / 96)}
+        />
+      ) : null}
+      <text
+        x={r}
+        y={size * (66 / 96)}
+        textAnchor="middle"
+        lang="bn"
+        fill={paint.letter}
+        fontSize={size * (52 / 96)}
+        fontWeight={600}
+        style={{ fontFamily: BANGLA_FAMILY }}
+      >
+        ও
+      </text>
+    </g>
+  );
+}
+
+function Word({
+  tone,
+  x,
+  y,
+  size,
+  anchor = "start",
+  children,
+}: {
+  tone: MarkTone;
+  x: number;
+  y: number;
+  size: number;
+  anchor?: "start" | "middle";
+  children: string;
+}) {
+  return (
+    <text
+      x={x}
+      y={y}
+      textAnchor={anchor}
+      fill={TONE[tone].word}
+      fontSize={size}
+      fontWeight={700}
+      letterSpacing={-0.02 * size}
+      style={{ fontFamily: LATIN_FAMILY }}
+    >
+      {children}
+    </text>
+  );
+}
+
 const INTRINSIC: Record<SiteLogoVariant, { width: number; height: number }> = {
-  horizontal: { width: 434, height: 116 },
-  icon: { width: 56, height: 56 },
-  wordmark: { width: 320, height: 116 },
-  stacked: { width: 200, height: 200 },
+  horizontal: { width: 380, height: 100 },
+  icon: { width: 96, height: 96 },
+  wordmark: { width: 280, height: 96 },
+  stacked: { width: 240, height: 200 },
 };
 
-/** Full lockup min ~120px wide; symbol alone min 24px (use badge below ~120px). */
+/** Full lockup min 120px wide. Mark alone from 32px; favicon may go to 16px. */
 const DEFAULT_CLASS: Record<SiteLogoVariant, string> = {
   horizontal: "h-9 w-auto min-w-[120px] sm:h-10",
   icon: "h-9 w-9 sm:h-10 sm:w-10",
   wordmark: "h-9 w-auto min-w-[120px] sm:h-10",
-  stacked: "h-20 w-auto sm:h-24",
+  stacked: "h-auto w-[200px]",
 };
 
-function resolveSrc(
-  variant: SiteLogoVariant,
-  tone: SiteLogoTone,
-  boldIcon = false,
-  monoOnDark = false,
-): string {
-  const onDark = tone === "onDark";
-  const monoInk = tone === "monoBlack" || tone === "monoGreen";
-  const darkReversed = onDark && !monoOnDark;
-  const darkMono = onDark && monoOnDark;
+function LogoSvg({
+  variant,
+  tone,
+  className,
+  decorative,
+}: {
+  variant: SiteLogoVariant;
+  tone: MarkTone;
+  className: string;
+  decorative: boolean;
+}) {
+  const size = INTRINSIC[variant];
+  const labelled = decorative
+    ? { "aria-hidden": true as const }
+    : { role: "img" as const, "aria-label": siteConfig.name };
 
-  if (variant === "horizontal") {
-    if (darkReversed) return LOGO.primaryReversed;
-    if (darkMono) return LOGO.primaryMonoWhite;
-    if (monoInk) return LOGO.primaryMono;
-    return LOGO.primary;
-  }
-  if (variant === "wordmark") {
-    if (darkReversed || darkMono) return LOGO.wordmarkReversed;
-    if (monoInk) return LOGO.wordmarkMono;
-    return LOGO.wordmark;
-  }
-  if (variant === "stacked") {
-    if (darkReversed || darkMono) return LOGO.stackedReversed;
-    if (monoInk) return LOGO.primaryMono;
-    return LOGO.stacked;
-  }
   if (variant === "icon") {
-    if (darkReversed || darkMono) return LOGO.symbolReversed;
-    if (monoInk) return LOGO.symbolMono;
-    if (boldIcon) return LOGO.symbolBold;
-    return LOGO.symbol;
+    return (
+      <svg
+        viewBox="0 0 96 96"
+        width={96}
+        height={96}
+        className={className}
+        {...labelled}
+      >
+        <Mark tone={tone} />
+      </svg>
+    );
   }
-  return LOGO.badge;
+
+  if (variant === "wordmark") {
+    return (
+      <svg
+        viewBox="0 0 280 96"
+        width={280}
+        height={96}
+        className={className}
+        {...labelled}
+      >
+        <Word tone={tone} x={0} y={40} size={44}>
+          Odoo
+        </Word>
+        <Word tone={tone} x={0} y={88} size={44}>
+          Bangladesh
+        </Word>
+      </svg>
+    );
+  }
+
+  if (variant === "stacked") {
+    return (
+      <svg
+        viewBox="0 0 240 200"
+        width={240}
+        height={200}
+        className={className}
+        {...labelled}
+      >
+        <g transform="translate(72 0)">
+          <Mark tone={tone} />
+        </g>
+        <Word tone={tone} x={120} y={140} size={32} anchor="middle">
+          Odoo
+        </Word>
+        <Word tone={tone} x={120} y={180} size={32} anchor="middle">
+          Bangladesh
+        </Word>
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 380 100"
+      width={size.width}
+      height={size.height}
+      className={className}
+      {...labelled}
+    >
+      <g transform="translate(0 4) scale(0.9167)">
+        <Mark tone={tone} />
+      </g>
+      <Word tone={tone} x={110} y={44} size={44}>
+        Odoo
+      </Word>
+      <Word tone={tone} x={110} y={90} size={44}>
+        Bangladesh
+      </Word>
+    </svg>
+  );
 }
 
 export function SiteLogo({
   variant = "horizontal",
   tone = "color",
-  priority = false,
   className,
   decorative = false,
-  boldIcon = false,
-  monoOnDark = false,
 }: SiteLogoProps) {
-  const size = INTRINSIC[variant];
-  const src = resolveSrc(variant, tone, boldIcon, monoOnDark);
   const sizing = className?.trim() ? className.trim() : DEFAULT_CLASS[variant];
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- brand SVGs from /public; keep crisp at any DPR
-    <img
-      src={src}
-      alt={decorative ? "" : siteConfig.name}
-      width={size.width}
-      height={size.height}
-      decoding="async"
-      {...(priority
-        ? { fetchPriority: "high" as const }
-        : { loading: "lazy" as const })}
+    <LogoSvg
+      variant={variant}
+      tone={resolveTone(tone)}
       className={sizing}
-      draggable={false}
+      decorative={decorative}
     />
   );
 }
@@ -127,12 +250,11 @@ type SiteBrandLockupProps = {
 };
 
 /**
- * Header: primary lockup on sm+, symbol-only on narrow viewports.
- * Footer (`onDark`): reversed lockup on Ink.
+ * Header: primary lockup on sm+, mark-only on narrow viewports.
+ * Footer (`onDark`): reversed lockup, for Navy.
  */
 export function SiteBrandLockup({
   onDark = false,
-  priority = false,
   onNavigate,
 }: SiteBrandLockupProps) {
   const tone: SiteLogoTone = onDark ? "onDark" : "color";
@@ -149,7 +271,6 @@ export function SiteBrandLockup({
           variant="horizontal"
           tone={tone}
           className="h-9 w-auto min-w-[120px] sm:h-10"
-          priority={priority}
           decorative
         />
       ) : (
@@ -158,14 +279,12 @@ export function SiteBrandLockup({
             variant="horizontal"
             tone={tone}
             className="hidden h-10 w-auto min-w-[120px] sm:block lg:h-11"
-            priority={priority}
             decorative
           />
           <SiteLogo
             variant="icon"
             tone={tone}
             className="h-9 w-9 sm:hidden"
-            priority={priority}
             decorative
           />
         </>
@@ -173,5 +292,3 @@ export function SiteBrandLockup({
     </Link>
   );
 }
-
-export { LOGO };

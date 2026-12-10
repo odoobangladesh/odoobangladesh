@@ -16,7 +16,10 @@ export default function AboutPage() {
     <div className="site-container section-y">
       <div className="mx-auto max-w-[var(--reading)]">
         <div className="mb-8">
-          <SiteLogo variant="stacked" />
+          <SiteLogo
+            variant="horizontal"
+            className="h-[3.25rem] w-auto min-w-[120px]"
+          />
         </div>
         <PageIntro
           eyebrow="Community platform"

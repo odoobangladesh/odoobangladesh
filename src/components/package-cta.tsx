@@ -27,7 +27,7 @@ export function PackageCta({
   return (
     <SpotlightCard
       theme="dark"
-      spotlightColor="#FBF3E3"
+      spotlightColor="#F4F1E8"
       intensity={0.18}
       spotlightSize={320}
       softness={0.8}
@@ -35,9 +35,9 @@ export function PackageCta({
       proximity={72}
       smoothing={0.3}
       grain={0.05}
-      className="package-cta relative overflow-hidden !rounded-[var(--radius-panel)] !bg-brand-deep !p-6 text-on-brand md:!p-8"
+      className="package-cta relative overflow-hidden !rounded-[var(--radius-panel)] !bg-brand !p-6 text-on-brand md:!p-8"
       style={{
-        backgroundColor: "var(--brand-deep)",
+        backgroundColor: "var(--brand)",
         boxShadow: "none",
       }}
     >

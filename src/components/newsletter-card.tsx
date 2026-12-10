@@ -102,7 +102,7 @@ export function NewsletterCard() {
         </p>
       ) : null}
       {status === "error" ? (
-        <p className="form-error mt-3 text-xs text-accent">
+        <p className="form-error mt-3 text-xs text-ink">
           Something went wrong. Please confirm consent and try again.
         </p>
       ) : null}

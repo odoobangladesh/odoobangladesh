@@ -16,36 +16,37 @@
 :root {
   color-scheme: light;
 
-  /* Color — Direction C (Rickshaw art): tokens in Rickshaw kit / brand guidelines §6.2 */
-  --bg: #fbf3e3;
+  /* Color — Direction A (Bangla letter). Navy, saffron, ink, paper, navy tint. */
+  --bg: #f4f1e8; /* Paper */
   --surface: #ffffff;
-  --surface-sunken: #f5ead6;
+  --surface-sunken: #e3e8f1; /* Navy tint */
   --ink: #14211d;
-  --ink-muted: #3d4d48;
-  --line: #e6d9c4;
-  --brand: #b3321f; /* Vermilion Deep — primary buttons */
-  --brand-deep: #14211d; /* Ink — footer and dark panels */
-  --brand-tint: #e8f5f4; /* Light turquoise — quiet panels */
-  --accent: #11a5a0; /* Turquoise — Business path fills */
-  --accent-deep: #0b7a76; /* Turquoise Deep — links and focus */
-  --accent-gold: #f7c23e; /* Marigold Yellow — Developer path */
-  --brand-bright: #d7402b; /* Vermilion — large graphics only */
-  --path-business: #11a5a0;
-  --path-professional: #b3321f;
-  --path-developer: #f7c23e;
-  --focus: #0b7a76;
+  --ink-muted: color-mix(in srgb, #14211d 72%, #f4f1e8);
+  --line: #e3e8f1; /* Navy tint — dividers */
+  --brand: #17305c; /* Navy — headings, links, buttons, icons */
+  --brand-deep: #14211d; /* Ink — pressed buttons */
+  --brand-tint: #e3e8f1; /* Navy tint — quiet panels; also quiet text on Navy */
+  --accent: #f2b134; /* Saffron — fills and the ring only, never text */
+  --accent-deep: #17305c; /* Links stay Navy */
+  --accent-gold: #f2b134; /* Saffron chart spark */
+  --brand-bright: #f2b134;
+  --path-business: #17305c; /* Navy */
+  --path-professional: #14211d; /* Ink */
+  --path-developer: #f2b134; /* Saffron fill, Ink text */
+  --focus: #17305c;
   --on-brand: #ffffff;
 
-  /* Typography — Poppins (display) + Noto Sans (body); Bangla UI/read (Direction C §6.3) */
-  --font-display-family: var(--font-poppins), var(--font-anek-bangla),
-    var(--font-hind), var(--font-noto-bengali), "Noto Sans Bengali", system-ui,
-    sans-serif;
-  --font-body-family: var(--font-noto-sans), var(--font-hind),
+  /* Typography — Plus Jakarta Sans (Latin) + Hind Siliguri (Bangla). Direction A §3. */
+  --font-display-family: var(--font-jakarta), var(--font-hind),
     var(--font-noto-bengali), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-body-family: var(--font-jakarta), var(--font-hind),
+    var(--font-noto-bengali), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-bangla-family: var(--font-hind), var(--font-noto-bengali),
+    "Noto Sans Bengali", system-ui, sans-serif;
   --font-code-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
     monospace;
 
-  /* Type scale — body ≥16px; Bangla line height ≥1.7 (Direction C §6.3) */
+  /* Type scale — Display 44/48, H1 30/36, H2 22/28, body 16/24, caption 13/18. Bangla body 16/26. */
   --text-display: 2.75rem;
   --text-h1: 1.875rem;
   --text-h2: 1.375rem;
@@ -58,7 +59,7 @@
   --leading-h2: 1.2727;
   --leading-h3: 1.3;
   --leading-body: 1.5;
-  --leading-body-bn: 1.7;
+  --leading-body-bn: 1.625;
   --leading-small: 1.3846;
 
   --tracking-display: -0.02em;
@@ -84,8 +85,8 @@
 
   /* Radius */
   --radius-control: 12px;
-  --radius-card: 20px;
-  --radius-panel: 28px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
   --radius-pill: 999px;
   --radius-code: 16px;
 
@@ -155,8 +156,8 @@
   --font-mono: var(--font-code-family);
 
   --radius-control: 12px;
-  --radius-card: 20px;
-  --radius-panel: 28px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
   --radius-pill: 999px;
 
   --shadow-1: var(--elev-1);
@@ -190,7 +191,9 @@
   }
 
   :lang(bn) {
+    font-family: var(--font-bangla-family);
     line-height: var(--leading-body-bn);
+    letter-spacing: 0;
   }
 
   h1,
@@ -218,6 +221,16 @@
     font-size: var(--text-h3);
     font-weight: 700;
     line-height: var(--leading-h3);
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--brand);
+  }
+
+  :is(.bg-brand, .bg-brand-deep, .text-on-brand) :is(h1, h2, h3) {
+    color: inherit;
   }
 
   :lang(bn) :is(h1, h2, h3) {
@@ -350,7 +363,7 @@
   }
 
   .btn-tertiary {
-    color: var(--ink);
+    color: var(--brand);
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
@@ -402,7 +415,7 @@
   }
 
   .input-field-error {
-    border-color: var(--accent);
+    border-color: var(--ink);
   }
 }
 
@@ -417,7 +430,7 @@
   }
 
   .card-interactive:hover {
-    border-color: rgb(11 122 118 / 0.4);
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
     box-shadow: var(--elev-2);
   }
 
@@ -559,7 +572,7 @@
 
 .prose-obd {
   --tw-prose-body: var(--ink-muted);
-  --tw-prose-headings: var(--ink);
+  --tw-prose-headings: var(--brand);
   --tw-prose-links: var(--brand);
   --tw-prose-bold: var(--ink);
   --tw-prose-counters: var(--ink-muted);
@@ -754,7 +767,7 @@
   font-family: var(--font-display), "Hind Siliguri", system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .path-strip-hint {
@@ -1203,7 +1216,7 @@
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .shortlist-col[data-lead="true"] .shortlist-col-name {
@@ -1441,7 +1454,7 @@
   font-size: clamp(1.35rem, 2.5vw, 1.85rem);
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .portal-index-lead-desc {
@@ -1530,7 +1543,7 @@
   font-family: var(--font-display), "Hind Siliguri", system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .portal-index-entry-desc {
@@ -1916,7 +1929,7 @@
   font-size: var(--text-h2);
   font-weight: 600;
   letter-spacing: var(--tracking-h2);
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .live-coverage-desc {
@@ -2418,7 +2431,7 @@
   font-family: var(--font-display), "Hind Siliguri", system-ui, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .directory-row-meta {
@@ -2517,7 +2530,7 @@
   font-family: var(--font-display), "Hind Siliguri", system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--brand);
 }
 
 .fork-body {
@@ -2782,6 +2795,31 @@
   background: var(--brand-deep);
   color: var(--on-brand);
   border-color: var(--brand-deep);
+}
+
+/* Direction A: headings stay Navy, including ones that set text-ink.
+   Bangla uses Hind Siliguri, SemiBold headlines, no tracking, and nothing under 15px.
+   Unlayered so this wins over utilities. */
+h1.text-ink,
+h2.text-ink,
+h3.text-ink {
+  color: var(--brand);
+}
+
+:is(.bg-brand, .bg-brand-deep, .text-on-brand) :is(h1, h2, h3) {
+  color: inherit;
+}
+
+:lang(bn) :is(h1, h2, h3, .font-display, .text-display) {
+  font-family: var(--font-bangla-family);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.625;
+}
+
+:lang(bn) :is(.text-sm, .text-xs, .text-body-sm) {
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -95,7 +95,7 @@ export default function PackagesPage() {
       </ol>
 
       {care ? (
-        <section className="mt-8 rounded-[var(--radius-panel)] bg-brand-deep p-6 text-on-brand md:p-8">
+        <section className="mt-8 rounded-[var(--radius-panel)] bg-brand p-6 text-on-brand md:p-8">
           <div className="text-xs font-medium text-brand-tint">{care.eyebrow}</div>
           <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight">
             {care.name}

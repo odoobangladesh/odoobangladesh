@@ -10,13 +10,13 @@ export type AudienceTab = {
   links: { href: string; title: string; description: string; icon?: IconKey }[];
 };
 
-/** Path colours (Direction C §6.2): Business = turquoise, Professional = vermilion, Developer = yellow. */
+/** Direction A paths: Business = Navy, Professional = Ink, Developer = Saffron. */
 const PATH_STYLE: Record<
   string,
   { selected: string; idle: string }
 > = {
   business: {
-    selected: "border-path-business bg-path-business text-ink",
+    selected: "border-path-business bg-path-business text-on-brand",
     idle: "border-line bg-surface text-ink hover:border-path-business",
   },
   professional: {
@@ -30,7 +30,7 @@ const PATH_STYLE: Record<
 };
 
 const DEFAULT_PATH = {
-  selected: "border-path-business bg-path-business text-ink",
+  selected: "border-path-business bg-path-business text-on-brand",
   idle: "border-line bg-surface text-ink hover:border-path-business",
 };
 

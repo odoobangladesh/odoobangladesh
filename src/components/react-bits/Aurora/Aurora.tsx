@@ -267,7 +267,7 @@ const link = (gl: WebGL2RenderingContext): Program | null => {
 };
 
 const Aurora = ({
-  colorStops = ['#11A5A0', '#F7C23E', '#D7402B'],
+  colorStops = ['#17305C', '#F2B134', '#E3E8F1'],
   amplitude = 1,
   blend = 0.5,
   speed = 1,
@@ -292,7 +292,7 @@ const Aurora = ({
   const wakeRef = useRef<(() => void) | null>(null);
   const stops = (Array.isArray(colorStops) ? colorStops : []).filter(Boolean).map(String).slice(0, MAX_STOPS);
   const settings: Settings = {
-    stops: stops.length >= 2 ? stops : stops.length === 1 ? [stops[0], stops[0]] : ['#11A5A0', '#F7C23E', '#D7402B'],
+    stops: stops.length >= 2 ? stops : stops.length === 1 ? [stops[0], stops[0]] : ['#17305C', '#F2B134', '#E3E8F1'],
     amplitude: Math.max(0, amplitude),
     blend: clamp(blend, 0, 1),
     speed,

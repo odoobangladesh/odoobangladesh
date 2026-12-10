@@ -1,11 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Anek_Bangla,
-  Hind_Siliguri,
-  Noto_Sans,
-  Noto_Sans_Bengali,
-  Poppins,
-} from "next/font/google";
+import { Hind_Siliguri, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
 import { brandColors } from "@/lib/brand";
 import "./globals.css";
 import "./landing.css";
@@ -18,24 +12,10 @@ import { SiteJsonLd } from "@/components/site-jsonld";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { siteConfig } from "@/lib/site";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["700"],
-  display: "swap",
-});
-
-const notoSans = Noto_Sans({
-  variable: "--font-noto-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const anekBangla = Anek_Bangla({
-  variable: "--font-anek-bangla",
-  subsets: ["bengali"],
-  weight: ["700"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
@@ -49,7 +29,7 @@ const hindSiliguri = Hind_Siliguri({
 const notoSansBengali = Noto_Sans_Bengali({
   variable: "--font-noto-bengali",
   subsets: ["bengali"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -59,7 +39,7 @@ const defaultOgQuery = new URLSearchParams({
 }).toString();
 
 export const viewport: Viewport = {
-  themeColor: brandColors.vermilionDeep,
+  themeColor: brandColors.navy,
 };
 
 export const metadata: Metadata = {
@@ -71,7 +51,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   alternates: { canonical: "/" },
-  // Icons: app/icon.svg, favicon.ico, apple-icon.png (Rickshaw kit-c)
+  // Icon: app/icon.svg (Direction A favicon — navy disc, saffron ring, ও)
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -103,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${notoSans.variable} ${anekBangla.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
+      className={`${jakarta.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg text-ink">
         {/* No-JS: keep motion targets visible when CSS assumes `.js` is present. */}

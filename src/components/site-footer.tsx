@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-brand-deep text-on-brand">
+    <footer className="bg-brand text-on-brand">
       <div className="site-container grid gap-10 py-12 md:grid-cols-4 md:py-16">
         <div className="md:col-span-2">
           <SiteBrandLockup onDark />
