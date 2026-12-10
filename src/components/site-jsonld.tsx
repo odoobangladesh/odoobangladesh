@@ -1,5 +1,6 @@
 import "server-only";
 
+import { brandAsset, brandKit } from "@/lib/brand";
 import { siteConfig } from "@/lib/site";
 
 function jsonLd(data: unknown) {
@@ -17,8 +18,8 @@ export function SiteJsonLd() {
     name: siteConfig.name,
     url: base,
     email: siteConfig.contactEmail,
-    logo: `${base}/odoo-bangladesh-Rickshaw-kit-c/logo-primary.svg`,
-    image: `${base}/odoo-bangladesh-Rickshaw-kit-c/logo-primary-1200.png`,
+    logo: `${base}${brandAsset(brandKit.logo.lockupPrimary)}`,
+    image: `${base}${brandAsset(brandKit.logo.lockupPrimary)}`,
   };
 
   const website = {

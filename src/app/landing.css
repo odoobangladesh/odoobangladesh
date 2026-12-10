@@ -66,19 +66,19 @@
 
 .landing-brand {
   font-family: var(--font-display-family);
-  font-size: clamp(2.25rem, 5.5vw + 0.4rem, 3.75rem);
+  font-size: var(--text-display);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
   color: var(--brand);
 }
 
 .landing-headline {
   font-family: var(--font-display-family);
-  font-size: clamp(1.45rem, 2.2vw + 0.55rem, 2.15rem);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: var(--leading-h1);
+  letter-spacing: var(--tracking-h1);
   color: var(--ink);
   max-width: 22ch;
 }
@@ -428,20 +428,26 @@ a.decision-hub-core:focus-visible {
   color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 600;
+  cursor: pointer;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
 }
 
-/* Business (default) = turquoise + ink text */
+.audience-dial-btn:hover:not([aria-pressed="true"]) {
+  border-color: color-mix(in srgb, var(--ink) 12%, var(--line));
+  background: var(--surface-sunken);
+}
+
+/* Business (default) = mist + ink text */
 .audience-dial-btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: color-mix(in srgb, var(--brand) 28%, var(--line));
+  background: var(--surface-sunken);
   color: var(--ink);
 }
 
-/* Professional = Vermilion Deep + white text */
+/* Professional = Deep Delta Green + white text */
 .audience-dial-btn[data-path="professional"][aria-pressed="true"] {
   border-color: var(--brand);
   background: var(--brand);

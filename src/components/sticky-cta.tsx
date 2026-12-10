@@ -48,7 +48,7 @@ function intentForPath(pathname: string | null): StickyIntent {
   ) {
     const onPackages = path.startsWith("/packages");
     return {
-      title: "Talk to Binary Quest",
+      title: "Talk to Odoo Bangladesh",
       subtitle: onPackages
         ? "Scoped discovery for your package path."
         : "Request guidance on scope and cost.",

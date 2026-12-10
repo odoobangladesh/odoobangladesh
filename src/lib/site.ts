@@ -9,25 +9,24 @@ export const siteConfig = {
   /** Practice CRM lead source tag required by the 2027 domain strategy. */
   leadSource: "odoobangladesh.com",
   /**
-   * Operator config. Direction C §4 requires the legal name in the footer and
+   * Operator config. Primary brand book §6 requires the legal name in the footer and
    * on package / consultation / lead pages; keep sister-site URLs out of nav.
    */
   operator: {
     name: "Binary Quest Limited",
-    url: "https://www.binaryquest.com/",
-    odooPartnerUrl:
-      "https://www.binaryquest.com/service/odoo-partner-bangladesh",
-    email: "info@binaryquest.com",
+    url: "https://odoobangladesh.com/",
+    odooPartnerUrl: "https://odoobangladesh.com/packages",
+    email: "hello@odoobangladesh.com",
     phone: "+880 2 9350383",
     whatsappE164: "8801937091332",
     address: "245/2 New Circular Road, Malibagh, Dhaka, Bangladesh",
     blurb:
-      "Binary Quest Limited operates this portal and delivers Odoo implementation, migration, training, and care plans in Bangladesh.",
+      "Odoo Bangladesh operates this portal and delivers Odoo implementation, migration, training, and care plans in Bangladesh.",
   },
   sisterSites: {
     binaryquest: {
-      label: "Binary Quest",
-      url: "https://www.binaryquest.com/",
+      label: "Odoo Bangladesh",
+      url: "https://odoobangladesh.com/",
       purpose: "Internal sister brand — not linked from public UI",
     },
     erpbangladesh: {

@@ -1,7 +1,7 @@
 # Ad landing keyword map — odoobangladesh.com
 
 Last updated: 22 November 2026  
-Policy: **Land all Odoo paid search / paid social ads on odoobangladesh.com**, never on the binaryquest.com homepage. Use binaryquest.com only for post-MQL credibility (case studies, company proof).
+Policy: **Land all Odoo paid search / paid social ads on odoobangladesh.com**, never on the odoobangladesh.com homepage. Use odoobangladesh.com only for post-MQL credibility (case studies, company proof).
 
 Lead source on every inquiry: `odoobangladesh.com`. Preserve UTMs + first-touch path via session attribution.
 
@@ -74,8 +74,8 @@ Lead source on every inquiry: `odoobangladesh.com`. Preserve UTMs + first-touch 
 
 ## Do not use for Odoo ads
 
-- `https://www.binaryquest.com/` (homepage)
-- Generic Binary Quest service pages as the **first** click from Odoo keywords (link them after MQL as proof)
+- `https://www.odoobangladesh.com/` (homepage)
+- Generic Odoo Bangladesh service pages as the **first** click from Odoo keywords (link them after MQL as proof)
 
 ---
 

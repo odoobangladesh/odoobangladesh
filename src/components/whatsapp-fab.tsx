@@ -51,7 +51,7 @@ export function WhatsAppFab() {
           pulse ? "fab-pulse" : ""
         }`}
       >
-        <MessageCircle className="h-5 w-5" />
+        <MessageCircle className="h-5 w-5" strokeWidth={1.75} />
       </span>
     </a>
   );

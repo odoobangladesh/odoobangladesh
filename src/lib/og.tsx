@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { brandColors } from "@/lib/brand";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";
@@ -23,8 +24,7 @@ export function renderOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          background:
-            "linear-gradient(145deg, #14211D 0%, #0B7A76 55%, #B3321F 100%)",
+          background: `linear-gradient(145deg, ${brandColors.ink} 0%, ${brandColors.green} 62%, ${brandColors.green} 100%)`,
           color: "#ffffff",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -33,40 +33,47 @@ export function renderOgImage({
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 12,
+            gap: 16,
             fontSize: 28,
             fontWeight: 600,
             letterSpacing: "-0.02em",
           }}
         >
-          <div style={{ display: "flex", gap: 6 }}>
-            <div
+          <p style={{ display: "flex", position: "relative", width: 48, height: 48 }}>
+            <span
               style={{
+                position: "absolute",
+                left: 0,
+                bottom: 0,
                 width: 14,
                 height: 14,
-                borderRadius: 999,
-                background: "#D7402B",
+                borderRadius: 4,
+                background: "#FFFFFF",
               }}
             />
-            <div
+            <span
               style={{
+                position: "absolute",
+                left: 18,
+                bottom: 18,
                 width: 14,
                 height: 14,
-                borderRadius: 999,
-                background: "#11A5A0",
-                marginLeft: -6,
+                borderRadius: 4,
+                background: "#FFFFFF",
               }}
             />
-            <div
+            <span
               style={{
+                position: "absolute",
+                right: 0,
+                top: 0,
                 width: 14,
                 height: 14,
-                borderRadius: 999,
-                background: "#F7C23E",
-                marginLeft: -6,
+                borderRadius: 4,
+                background: brandColors.marigold,
               }}
             />
-          </div>
+          </p>
           Odoo Bangladesh
         </div>
 
@@ -77,8 +84,8 @@ export function renderOgImage({
               alignSelf: "flex-start",
               padding: "8px 16px",
               borderRadius: 999,
-              background: "rgba(251, 243, 227, 0.16)",
-              color: "#FBF3E3",
+              background: "rgba(247, 245, 239, 0.16)",
+              color: brandColors.paper,
               fontSize: 22,
               fontWeight: 500,
             }}
@@ -103,7 +110,7 @@ export function renderOgImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: "#FBF3E3",
+            color: brandColors.paper,
             fontSize: 22,
           }}
         >

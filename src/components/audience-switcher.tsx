@@ -10,14 +10,14 @@ export type AudienceTab = {
   links: { href: string; title: string; description: string; icon?: IconKey }[];
 };
 
-/** Path colours: Business = turquoise, Professional = vermilion, Developer = yellow. */
+/** Path colours: Business = mist, Professional = green, Developer = marigold. */
 const PATH_STYLE: Record<
   string,
   { selected: string; idle: string }
 > = {
   business: {
-    selected: "border-accent bg-accent text-ink",
-    idle: "border-line bg-surface text-ink hover:border-accent",
+    selected: "border-brand/30 bg-surface-sunken text-ink",
+    idle: "border-line bg-surface text-ink hover:border-brand/25",
   },
   professional: {
     selected: "border-brand bg-brand text-on-brand",
@@ -30,8 +30,8 @@ const PATH_STYLE: Record<
 };
 
 const DEFAULT_PATH = {
-  selected: "border-accent bg-accent text-ink",
-  idle: "border-line bg-surface text-ink hover:border-accent",
+  selected: "border-brand/30 bg-surface-sunken text-ink",
+  idle: "border-line bg-surface text-ink hover:border-brand/25",
 };
 
 /** Tabbed audience map with directory rows — no square card grid. */

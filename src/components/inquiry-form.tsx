@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { siteConfig } from "@/lib/site";
 import { mergeAttribution } from "@/lib/utm";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -188,7 +189,7 @@ function InquiryFormFields({
           Request ERP consultation
         </div>
         <p className="mt-1 text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink-muted">
-          Educational portal first. Enquiries go to Binary Quest Limited; they
+          Educational portal first. Enquiries go to {siteConfig.operator.name}; they
           review business requests and reply with clear next steps.
         </p>
 

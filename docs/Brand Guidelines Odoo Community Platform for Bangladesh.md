@@ -1,14 +1,14 @@
 # Brand Guidelines: Odoo Community Platform for Bangladesh
 
-Draft v1 · November 2026 · Operator: Binary Quest Limited
+Draft v1 · November 2026 · Operator: Odoo Bangladesh
 
 ## 1. Read this first: three constraints that shape the brand
 
 **1. Odoo's trademark rules.** Odoo's published brand assets say partner logos may only be used by official Odoo Partners and the Community logo is for active members and contributors. Odoo's primary brand colour is #714B67 and its body typeface is Inter. Odoo also asks that the word "Odoo" be written with a capital O, in the same font and size as the surrounding text, except inside a URL.
 
-**2. The partner agreement may limit the name and domain.** The current Odoo Partnership Agreement (v11, May 2023), section 8, lets a partner use the "Odoo" mark to promote its services only if there is no confusion about who provides them, and only if the partner does not use the word "Odoo" in its company name, product name or domain name, and does not register a trademark containing it. If Binary Quest is a Learning or Official Partner, a platform name or domain containing "Odoo" could be a breach. **Action: confirm with your Odoo account manager before the name, logo or domain is final.** This is a contract question, not something this guide can settle.
+**2. The partner agreement may limit the name and domain.** The current Odoo Partnership Agreement (v11, May 2023), section 8, lets a partner use the "Odoo" mark to promote its services only if there is no confusion about who provides them, and only if the partner does not use the word "Odoo" in its company name, product name or domain name, and does not register a trademark containing it. If Odoo Bangladesh is a Learning or Official Partner, a platform name or domain containing "Odoo" could be a breach. **Action: confirm with your Odoo account manager before the name, logo or domain is final.** This is a contract question, not something this guide can settle.
 
-**3. Trust is the product.** The platform's promise is education first. Every visual and verbal choice should make the site look independent, useful and honest, and should not look like an Odoo clone or a sales funnel. **Operator disclosure is internal only:** Binary Quest Limited operates the platform and receives leads, but visitors are not told who operates it.
+**3. Trust is the product.** The platform's promise is education first. Every visual and verbal choice should make the site look independent, useful and honest, and should not look like an Odoo clone or a sales funnel. **Operator disclosure is internal only:** Odoo Bangladesh operates the platform and receives leads, but visitors are not told who operates it.
 
 ## 2. Brand core
 
@@ -48,10 +48,10 @@ Public disclosure is about **independence from Odoo S.A.**, not about naming the
 | --- | --- |
 | Header or hero chip | "Independent community platform · Not affiliated with Odoo S.A." |
 | Footer, every page | "Odoo is a trademark of Odoo S.A." plus “Not affiliated with Odoo S.A.” |
-| Packages, consultation, leads | Neutral next-step copy only. No Binary Quest naming. |
-| Forms | Community next-step language only. Do **not** say the enquiry goes to Binary Quest. |
+| Packages, consultation, leads | Neutral next-step copy only. No Odoo Bangladesh naming. |
+| Forms | Community next-step language only. Do **not** say the enquiry goes to Odoo Bangladesh. |
 
-**Internal (staff / CRM / docs only):** Binary Quest Limited operates the portal and receives qualified leads with source `odoobangladesh.com`. Do not expose that in visitor-facing UI, CTAs, metadata, or structured data.
+**Internal (staff / CRM / docs only):** Odoo Bangladesh operates the portal and receives qualified leads with source `odoobangladesh.com`. Do not expose that in visitor-facing UI, CTAs, metadata, or structured data.
 
 ## 5. Voice and tone
 
@@ -113,7 +113,7 @@ Odoo's identity is purple, so this brand deliberately avoids purple. A different
 - Build a wordmark in the brand's own name plus a simple symbol that suggests learning and connection (for example, linked blocks forming a path). It must not resemble Odoo's logo or the Odoo module icons.
 - Provide light, dark and single-colour versions, a minimum size, and clear space equal to the height of the symbol.
 - Never place the Odoo logo inside or beside our logo as a lockup. Use "Odoo" as plain text unless you have written permission and a qualifying status.
-- Do not show Binary Quest’s logo on this site. Platform logo only.
+- Do not show Odoo Bangladesh’s logo on this site. Platform logo only.
 
 ### 6.5 Imagery and icons
 
@@ -126,7 +126,7 @@ Odoo's identity is purple, so this brand deliberately avoids purple. A different
 
 - **Mobile first.** About 89% of Bangladesh's internet subscriptions are mobile (120.84 million of 135.94 million in June 2026, per BTRC), so design for the phone first and for variable connections. Keep pages light and test on a mid-range Android device.
 - **Home page order:** hero and promise → three paths → the Learn/Map/Compare/Plan/Act journey → featured guides → disclosure and principles → one soft next step.
-- **Calls to action, in order of weight:** Read the guide (primary) → Join the webinar or training → Get a plan or package → Request a consultation (secondary; never labelled as Binary Quest).
+- **Calls to action, in order of weight:** Read the guide (primary) → Join the webinar or training → Get a plan or package → Request a consultation (secondary; never labelled as Odoo Bangladesh).
 - Use one primary button per screen. Don't stack urgent banners.
 - Every guide ends with: what to read next, and an optional "Need help?" block in community language (no operator name).
 - Cards: clear title, audience tag, reading time, last-updated date. Showing update dates builds trust, so keep them true.
@@ -134,7 +134,7 @@ Odoo's identity is purple, so this brand deliberately avoids purple. A different
 ## 8. Content standards
 
 - Every guide states which Odoo version and edition it covers, and when it was last checked.
-- Comparisons (Community vs Enterprise, Odoo vs other ERPs) must be fair, sourced and honest about where Odoo is weaker. Do not name Binary Quest on comparison pages.
+- Comparisons (Community vs Enterprise, Odoo vs other ERPs) must be fair, sourced and honest about where Odoo is weaker. Do not name Odoo Bangladesh on comparison pages.
 - Pricing and package pages show scope, assumptions and what is excluded.
 - Case studies need written client permission. Name them or label them "anonymised", but never invent testimonials.
 - Don't copy Odoo's documentation or marketing text. Summarise in your own words and link to the source.
@@ -145,7 +145,7 @@ Odoo's identity is purple, so this brand deliberately avoids purple. A different
 A community needs people besides the operator. Plan for it in the brand:
 
 - Credit outside contributors and speakers by name.
-- Run an open events calendar, including events Binary Quest doesn't run.
+- Run an open events calendar, including events Odoo Bangladesh doesn't run.
 - Offer a learner or developer showcase and a simple code of conduct.
 - Link to Odoo's official documentation, forum and the Odoo Community Association (OCA) so visitors can see you aren't gatekeeping.
 
@@ -167,16 +167,16 @@ Without this, the site is likely to be read as a disclosed lead-generation funne
 - [ ] Bangla typography tested on real content and real devices
 - [ ] Every claim of "first", "only" or "best" is either sourced or removed
 - [ ] Case studies and photos have written permission
-- [ ] No public Binary Quest operator / implementer naming in UI, CTAs, or SEO copy
+- [ ] No public Odoo Bangladesh operator / implementer naming in UI, CTAs, or SEO copy
 - [ ] Legal review of trademark attribution wording
-- [ ] Internal lead routing to Binary Quest CRM still verified (staff only)
+- [ ] Internal lead routing to Odoo Bangladesh CRM still verified (staff only)
 
 ## 12. Open questions for you
 
 1. What are the platform's name and domain? (This decides how serious the Odoo-name risk in section 1 is.)
-2. What is Binary Quest's exact Odoo partnership status?
+2. What is Odoo Bangladesh's exact Odoo partnership status?
 3. Will the site launch in Bangla and English together, or English first?
-4. Who besides Binary Quest will contribute content and events?
+4. Who besides Odoo Bangladesh will contribute content and events?
 
 ## 13. Research check: what the evidence changes
 

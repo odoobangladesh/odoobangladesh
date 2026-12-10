@@ -11,7 +11,7 @@ export function DisclosureChip({ className = "" }: { className?: string }) {
   );
 }
 
-/** Footer legal line — operator + trademark (Direction C §4). */
+/** Footer legal line — operator + trademark (BRAND-BOOK-Primary §6). */
 export function FooterDisclosure({ className = "" }: { className?: string }) {
   return (
     <p
@@ -22,7 +22,7 @@ export function FooterDisclosure({ className = "" }: { className?: string }) {
   );
 }
 
-/** Package / consultation / lead pages — services operator (Direction C §4). */
+/** Package / consultation / lead pages — services operator (BRAND-BOOK-Primary §6). */
 export function ServiceDisclosure({ className = "" }: { className?: string }) {
   return (
     <p

@@ -1,6 +1,6 @@
 # Brand Guidelines: Odoo Bangladesh (Direction C, Rickshaw Art Colour)
 
-Draft v1 · November 2026 · Operator: Binary Quest Limited
+Draft v1 · November 2026 · Operator: Odoo Bangladesh
 
 This is a separate guideline for Direction C. It is an alternative to the Direction B guidelines doc, not a replacement. The woven-rings logo kit already built belongs to Direction B, so the Direction C symbol (a petal rosette) still has to be drawn and added to a kit (section 6.5).
 
@@ -48,9 +48,9 @@ Direction C takes its look from Bangladeshi rickshaw art. UNESCO inscribed ricks
 | Where | What it says |
 | --- | --- |
 | Header or hero chip | "Independent community platform · Not affiliated with Odoo S.A." |
-| Footer, every page | "Operated by Binary Quest Limited. Odoo is a trademark of Odoo S.A." |
-| Package, consultation and lead pages | "Implementation services on this page are provided by Binary Quest." |
-| Forms | State that the enquiry goes to Binary Quest and what happens next. |
+| Footer, every page | "Operated by Odoo Bangladesh. Odoo is a trademark of Odoo S.A." |
+| Package, consultation and lead pages | "Implementation services on this page are provided by Odoo Bangladesh." |
+| Forms | State that the enquiry goes to Odoo Bangladesh and what happens next. |
 
 Disclosure uses body text size and normal contrast, not grey micro-print. Show an Odoo Partner badge only if you hold the status and Odoo's rules allow it.
 
@@ -145,7 +145,7 @@ One consistent line-icon set: 24 px grid, 1.75 px stroke, round caps and joins, 
 
 - **Mobile first.** About 89% of Bangladesh's internet subscriptions are mobile (120.84 million of 135.94 million in June 2026, per BTRC). Tables must reflow, pages must be light, and downloads must work on a phone.
 - **Calm reading areas.** White or cream, ink text, generous spacing. Colour appears in the header, tags, buttons and illustration, not in paragraphs.
-- **Calls to action, in order of weight:** Read the guide → Join the webinar or training → Get a plan or package → Talk to Binary Quest (secondary, always labelled as Binary Quest). One primary button per screen, in Vermilion Deep with white text.
+- **Calls to action, in order of weight:** Read the guide → Join the webinar or training → Get a plan or package → Talk to Odoo Bangladesh (secondary, always labelled as Odoo Bangladesh). One primary button per screen, in Vermilion Deep with white text.
 - **Links.** Ink or Turquoise Deep, underlined. Never Marigold Yellow or plain Vermilion on light backgrounds.
 - **Cards.** Title, audience tag, reading time, last-updated date. Keep dates truthful.
 - **Home page order.** Hero and promise → three paths → the journey → featured guides → disclosure and principles → one soft next step.
@@ -163,7 +163,7 @@ This section is my recommendation based on the sources below. I have not spoken 
 ## 9. Content standards
 
 - Every guide states the Odoo version and edition it covers and when it was last checked.
-- Comparisons are fair and sourced, state where Odoo is weaker, and disclose that Binary Quest implements Odoo.
+- Comparisons are fair and sourced, state where Odoo is weaker, and disclose that Odoo Bangladesh implements Odoo.
 - Do not gate guides behind sign-up forms. Ask for contact details only for consultation, events and files you actually send.
 - Show price ranges and what is included and excluded.
 - Case studies need written client permission, or must be labelled anonymised. Never invent testimonials.
@@ -173,7 +173,7 @@ This section is my recommendation based on the sources below. I have not spoken 
 ## 10. Community, not just content
 
 - Credit outside contributors and speakers by name.
-- Run an open events calendar, including events Binary Quest does not run.
+- Run an open events calendar, including events Odoo Bangladesh does not run.
 - Open a Facebook group and a YouTube channel, with a social kit (avatar, cover and post templates in the palette).
 - Link to Odoo's official documentation, forum and the Odoo Community Association.
 - Collect reviews on external sites. People trust outside reviews more than testimonials on a company's own site.
@@ -198,7 +198,7 @@ This section is my recommendation based on the sources below. I have not spoken 
 - [ ] Guides are not gated, and package pages show price ranges
 - [ ] "First", "only" and "best" claims sourced or removed
 - [ ] Case studies, photos and illustrations have written permission
-- [ ] Binary Quest's role stated plainly wherever services are offered
+- [ ] Odoo Bangladesh's role stated plainly wherever services are offered
 
 ## 13. Fit check against the business
 
@@ -213,7 +213,7 @@ This section is my recommendation based on the sources below. I have not spoken 
 1. What exact platform name did Odoo approve, and does the approval cover the logo?
 2. Do you want to commission rickshaw painters, and have you contacted any?
 3. Will the site launch in Bangla and English together?
-4. Who besides Binary Quest will contribute content and events?
+4. Who besides Odoo Bangladesh will contribute content and events?
 5. Should I build the Direction C logo kit now?
 
 ## Sources and confidence

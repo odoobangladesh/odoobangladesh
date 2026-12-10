@@ -50,7 +50,7 @@ These are product constraints for visual design.
 - **No official Odoo brand assets.** No Odoo logo, wordmark, Odoo purple palette, or imitation of the corporate product UI.
 - **Name usage.** "Odoo" may appear in titles and body copy as the product discussed, always paired with community identity ("Odoo Bangladesh", "community portal").
 - **Disclaimer.** Every page footer must continue to state that the site is not affiliated with Odoo S.A. The disclaimer must stay readable (see contrast rules) — never hidden, faded, or animated away.
-- **Operator stays internal.** Binary Quest Limited may operate the portal and receive leads behind the scenes, but visitor-facing UI must not name Binary Quest as operator, implementer, or form recipient. Present as an independent community platform.
+- **Operator stays internal.** Odoo Bangladesh may operate the portal and receive leads behind the scenes, but visitor-facing UI must not name Odoo Bangladesh as operator, implementer, or form recipient. Present as an independent community platform.
 - **Bengali-ready.** All type choices must render Bengali script well. Never ship a font stack without a Bengali-capable fallback.
 
 ---
@@ -80,7 +80,7 @@ These are product constraints for visual design.
 
 ### 3.1 Audience flex (same brand, three intensities)
 
-Quiet Premium is the **house style**. Do not invent a second brand, a Binary Quest brochure look, or a dark/neon SaaS skin. Flex **density, warmth, and CTA weight** by page job so business buyers, developers, and learners each feel at home.
+Quiet Premium is the **house style**. Do not invent a second brand, a Odoo Bangladesh brochure look, or a dark/neon SaaS skin. Flex **density, warmth, and CTA weight** by page job so business buyers, developers, and learners each feel at home.
 
 | Surface | Audience job | Intensity | Visual emphasis |
 |---------|--------------|-----------|-----------------|
@@ -96,13 +96,13 @@ Quiet Premium is the **house style**. Do not invent a second brand, a Binary Que
 4. **Learner pages do not hard-sell.** Keep CTAs present but secondary; training/career surfaces should feel inviting, not pipeline-first.
 5. **Developer pages prioritize usability over atmosphere.** Prefer clarity of docs chrome over hero theater; motion only when it explains structure (TOC, progress, expand).
 6. **Ad landings** (per `AD_LANDING_KEYWORD_MAP.md`): faster path to the relevant package/form; quieter education chrome; same brand tokens.
-7. **Proof placement.** On commercial surfaces, workshop/outcome proof sits near CTAs when that content already exists — restyle/placement only; do not invent claims and do not brand proof as Binary Quest operator disclosure.
+7. **Proof placement.** On commercial surfaces, workshop/outcome proof sits near CTAs when that content already exists — restyle/placement only; do not invent claims and do not brand proof as Odoo Bangladesh operator disclosure.
 8. **Imagery.** Prefer real Bangladesh community / work context when assets already exist. Do not add generic stock that changes meaning. Abstract patterns stay ≤ presentation decoration (§6 Hero).
 
 **Do not**
 
 - Split the site into three color systems or three logo treatments.
-- Make odoobangladesh.com look like binaryquest.com’s corporate site.
+- Make odoobangladesh.com look like odoobangladesh.com’s corporate site.
 - Force learner traffic into the same visual urgency as package/consultation pages.
 
 ---

@@ -177,7 +177,7 @@ export function SiteHeader() {
               aria-controls={searchPanelId}
               onClick={() => setSearchOpen((open) => !open)}
             >
-              <Search className="h-4 w-4" aria-hidden="true" />
+              <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
             {searchOpen ? (
               <form
@@ -204,7 +204,7 @@ export function SiteHeader() {
                   className={chromeControl}
                   aria-label="Submit search"
                 >
-                  <Search className="h-4 w-4" aria-hidden="true" />
+                  <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </button>
               </form>
             ) : null}
@@ -282,7 +282,7 @@ export function SiteHeader() {
                     className={chromeControl}
                     aria-label="Submit search"
                   >
-                    <Search className="h-4 w-4" aria-hidden="true" />
+                    <Search className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                 </div>
               </label>

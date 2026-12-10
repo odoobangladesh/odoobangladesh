@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Anek_Bangla,
   Hind_Siliguri,
-  Noto_Sans,
   Noto_Sans_Bengali,
-  Poppins,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
+import { brandColors } from "@/lib/brand";
 import "./globals.css";
 import "./landing.css";
 import { AttributionCapture } from "@/components/attribution-capture";
@@ -17,29 +16,17 @@ import { SiteJsonLd } from "@/components/site-jsonld";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { siteConfig } from "@/lib/site";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const notoSans = Noto_Sans({
-  variable: "--font-noto-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const anekBangla = Anek_Bangla({
-  variable: "--font-anek-bangla",
-  subsets: ["bengali", "latin"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
 const hindSiliguri = Hind_Siliguri({
   variable: "--font-hind",
   subsets: ["latin", "bengali"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -50,8 +37,13 @@ const notoSansBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
+const defaultOgQuery = new URLSearchParams({
+  title: siteConfig.name,
+  label: "Community portal",
+}).toString();
+
 export const viewport: Viewport = {
-  themeColor: "#14211D",
+  themeColor: brandColors.green,
 };
 
 export const metadata: Metadata = {
@@ -63,7 +55,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   alternates: { canonical: "/" },
-  // Icons from app/ file conventions: favicon.ico, icon.svg, apple-icon.png (Rickshaw kit C)
+  // Icons: app/icon.svg, favicon.ico, apple-icon.png (Primary brand kit)
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -72,7 +64,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/odoo-bangladesh-Rickshaw-kit-c/og-image-1200x630.png",
+        url: `/og?${defaultOgQuery}`,
         width: 1200,
         height: 630,
         alt: siteConfig.name,
@@ -83,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/odoo-bangladesh-Rickshaw-kit-c/og-image-1200x630.png"],
+    images: [`/og?${defaultOgQuery}`],
   },
 };
 
@@ -95,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${notoSans.variable} ${anekBangla.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
+      className={`${plusJakarta.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg text-ink">
         {/* No-JS: keep motion targets visible when CSS assumes `.js` is present. */}

@@ -116,7 +116,7 @@ export function FeatureRows({
         return (
           <li key={i} className="feature-row">
             <span className="feature-row-icon" aria-hidden="true">
-              <Icon className="h-4 w-4" strokeWidth={2} />
+              <Icon className="h-4 w-4" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
               <div className="text-sm font-medium text-ink">{item.title}</div>
@@ -216,7 +216,7 @@ export function InfoTiles({
         return (
           <li key={i} className="fact-stack-item">
             <span className="fact-stack-icon" aria-hidden="true">
-              <Icon className="h-4 w-4" strokeWidth={2} />
+              <Icon className="h-4 w-4" strokeWidth={1.75} />
             </span>
             <div className="min-w-0">
               <div className="text-sm font-semibold text-ink">{item.title}</div>
@@ -290,7 +290,7 @@ export function LinkTiles({
                 }`}
               >
                 <span className="directory-row-icon" aria-hidden="true">
-                  <Icon className="h-4 w-4" strokeWidth={2} />
+                  <Icon className="h-4 w-4" strokeWidth={1.75} />
                 </span>
                 <span className="directory-row-copy min-w-0">
                   <span className="directory-row-title">
@@ -377,7 +377,7 @@ export function PathFlow({
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="path-strip-icon" aria-hidden="true">
-                <Icon className="h-4 w-4" strokeWidth={2} />
+                <Icon className="h-4 w-4" strokeWidth={1.75} />
               </span>
               <span className="path-strip-title">{node.title}</span>
               <span className="path-strip-hint">{node.hint}</span>

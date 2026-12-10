@@ -27,7 +27,7 @@ export function PackageCta({
   return (
     <SpotlightCard
       theme="dark"
-      spotlightColor="#FBF3E3"
+      spotlightColor="#F7F5EF"
       intensity={0.18}
       spotlightSize={320}
       softness={0.8}

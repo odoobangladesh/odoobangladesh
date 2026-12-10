@@ -1,27 +1,15 @@
 import Link from "next/link";
+import { brandAsset, brandKit } from "@/lib/brand";
 import { siteConfig } from "@/lib/site";
 
-const KIT = "/odoo-bangladesh-Rickshaw-kit-c";
-
 const LOGO = {
-  primary: `${KIT}/logo-primary.svg`,
-  primaryReversed: `${KIT}/logo-primary-reversed.svg`,
-  primaryMonoInk: `${KIT}/logo-primary-mono-ink.svg`,
-  primaryMonoWhite: `${KIT}/logo-primary-mono-white.svg`,
-  stacked: `${KIT}/logo-stacked.svg`,
-  stackedReversed: `${KIT}/logo-stacked-reversed.svg`,
-  stackedMonoInk: `${KIT}/logo-stacked-mono-ink.svg`,
-  stackedMonoWhite: `${KIT}/logo-stacked-mono-white.svg`,
-  symbol: `${KIT}/logo-symbol.svg`,
-  symbolBold: `${KIT}/logo-symbol-bold.svg`,
-  symbolReversed: `${KIT}/logo-symbol-reversed.svg`,
-  symbolMonoInk: `${KIT}/logo-symbol-mono-ink.svg`,
-  symbolMonoWhite: `${KIT}/logo-symbol-mono-white.svg`,
-  wordmark: `${KIT}/logo-wordmark.svg`,
-  wordmarkReversed: `${KIT}/logo-wordmark-reversed.svg`,
-  wordmarkMonoInk: `${KIT}/logo-wordmark-mono-ink.svg`,
-  wordmarkMonoWhite: `${KIT}/logo-wordmark-mono-white.svg`,
-  badge: `${KIT}/badge.svg`,
+  primary: brandAsset(brandKit.logo.lockupPrimary),
+  primaryReversed: brandAsset(brandKit.logo.lockupReversed),
+  primaryMono: brandAsset(brandKit.logo.lockupMono),
+  symbol: brandAsset(brandKit.logo.symbol),
+  symbolReversed: brandAsset(brandKit.logo.symbolReversed),
+  symbolMono: brandAsset(brandKit.logo.symbolMono),
+  badge: brandAsset(brandKit.logo.symbolBadge),
 } as const;
 
 export type SiteLogoVariant =
@@ -34,37 +22,28 @@ export type SiteLogoTone = "color" | "monoGreen" | "monoBlack" | "onDark";
 
 type SiteLogoProps = {
   variant?: SiteLogoVariant;
-  /**
-   * `onDark` → reversed lockup on Ink panels; mono-white on vermilion / turquoise / photos.
-   * `monoGreen` / `monoBlack` → mono-ink (print / stamps on light).
-   */
+  /** `onDark` → reversed lockup on Ink; mono-white uses reversed symbol on coloured panels. */
   tone?: SiteLogoTone;
   priority?: boolean;
   className?: string;
-  /** Empty alt when a parent link already names the brand. */
   decorative?: boolean;
-  /** Prefer bold petals for ~16–32px icon slots. */
   boldIcon?: boolean;
-  /**
-   * When `tone="onDark"`, use mono-white (coloured / photo panels) instead of
-   * the reversed asset (Ink backgrounds).
-   */
   monoOnDark?: boolean;
 };
 
 const INTRINSIC: Record<SiteLogoVariant, { width: number; height: number }> = {
-  horizontal: { width: 260, height: 40 },
-  icon: { width: 36, height: 36 },
-  wordmark: { width: 220, height: 32 },
-  stacked: { width: 240, height: 124 },
+  horizontal: { width: 400, height: 100 },
+  icon: { width: 56, height: 56 },
+  wordmark: { width: 400, height: 100 },
+  stacked: { width: 96, height: 96 },
 };
 
-/** Full lockup min ~120px wide per brand kit; symbol alone min 24px (16px bold). */
+/** Full lockup min ~120px wide; symbol alone min 16px (use badge below ~120px). */
 const DEFAULT_CLASS: Record<SiteLogoVariant, string> = {
   horizontal: "h-9 w-auto min-w-[120px] sm:h-10",
   icon: "h-9 w-9 sm:h-10 sm:w-10",
-  wordmark: "h-7 w-auto sm:h-8",
-  stacked: "h-16 w-auto sm:h-[4.5rem]",
+  wordmark: "h-9 w-auto min-w-[120px] sm:h-10",
+  stacked: "h-20 w-20 sm:h-24 sm:w-24",
 };
 
 function resolveSrc(
@@ -78,29 +57,30 @@ function resolveSrc(
   const darkReversed = onDark && !monoOnDark;
   const darkMono = onDark && monoOnDark;
 
-  if (variant === "horizontal") {
+  if (variant === "horizontal" || variant === "wordmark") {
     if (darkReversed) return LOGO.primaryReversed;
-    if (darkMono) return LOGO.primaryMonoWhite;
-    if (monoInk) return LOGO.primaryMonoInk;
+    if (darkMono) return LOGO.primaryReversed;
+    if (monoInk) return LOGO.primaryMono;
     return LOGO.primary;
   }
-  if (variant === "icon") {
-    if (darkReversed) return LOGO.symbolReversed;
-    if (darkMono) return LOGO.symbolMonoWhite;
-    if (monoInk) return LOGO.symbolMonoInk;
-    if (boldIcon) return LOGO.symbolBold;
+  if (variant === "icon" || variant === "stacked") {
+    if (darkReversed || darkMono) return LOGO.symbolReversed;
+    if (monoInk) return LOGO.symbolMono;
+    if (boldIcon) return LOGO.badge;
     return LOGO.symbol;
   }
-  if (variant === "wordmark") {
-    if (darkReversed) return LOGO.wordmarkReversed;
-    if (darkMono) return LOGO.wordmarkMonoWhite;
-    if (monoInk) return LOGO.wordmarkMonoInk;
-    return LOGO.wordmark;
-  }
-  if (darkReversed) return LOGO.stackedReversed;
-  if (darkMono) return LOGO.stackedMonoWhite;
-  if (monoInk) return LOGO.stackedMonoInk;
-  return LOGO.stacked;
+  return LOGO.badge;
+}
+
+function Wordmark({ onDark }: { onDark: boolean }) {
+  return (
+    <span
+      className={`font-display text-[length:var(--text-h2)] font-bold leading-[var(--leading-h2)] tracking-[var(--tracking-h1)] ${onDark ? "text-white" : "text-ink"}`}
+    >
+      <span className="block">Odoo</span>
+      <span className="block">Bangladesh</span>
+    </span>
+  );
 }
 
 export function SiteLogo({
@@ -112,6 +92,37 @@ export function SiteLogo({
   boldIcon = false,
   monoOnDark = false,
 }: SiteLogoProps) {
+  const onDark = tone === "onDark";
+
+  if (variant === "wordmark") {
+    return (
+      <span className={className?.trim() || "inline-flex"}>
+        <Wordmark onDark={onDark} />
+      </span>
+    );
+  }
+
+  if (variant === "stacked") {
+    const symbol = resolveSrc(variant, tone, boldIcon, monoOnDark);
+    return (
+      <span
+        className={`inline-flex flex-col items-start gap-3 ${className?.trim() ?? ""}`.trim()}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- brand symbol SVG */}
+        <img
+          src={symbol}
+          alt=""
+          width={56}
+          height={56}
+          decoding="async"
+          draggable={false}
+          className="h-14 w-14"
+        />
+        <Wordmark onDark={onDark} />
+      </span>
+    );
+  }
+
   const size = INTRINSIC[variant];
   const src = resolveSrc(variant, tone, boldIcon, monoOnDark);
   const sizing = className?.trim() ? className.trim() : DEFAULT_CLASS[variant];
@@ -134,15 +145,14 @@ export function SiteLogo({
 }
 
 type SiteBrandLockupProps = {
-  /** Dark / ink bands: reversed colour lockup (never full-colour on vermilion/turquoise). */
   onDark?: boolean;
   priority?: boolean;
   onNavigate?: () => void;
 };
 
 /**
- * Header: full-colour primary on sm+, symbol-only on phones (&lt;120px / &lt;sm).
- * Footer (`onDark`): reversed primary for contrast on Ink.
+ * Header: primary lockup on sm+, symbol-only on narrow viewports.
+ * Footer (`onDark`): reversed lockup on Ink.
  */
 export function SiteBrandLockup({
   onDark = false,

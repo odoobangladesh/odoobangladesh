@@ -78,8 +78,8 @@ export function DecisionOrb({
         {!reduced ? (
           <div className="decision-hub-glow" aria-hidden="true">
             <Orb
-              colors={["#11A5A0", "#B3321F", "#FBF3E3"]}
-              hue={175}
+              colors={["#0B5D4B", "#E8A33D", "#F7F5EF"]}
+              hue={155}
               backgroundColor="transparent"
               size={1}
               glow={0.28}

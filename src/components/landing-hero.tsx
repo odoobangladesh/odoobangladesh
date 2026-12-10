@@ -71,7 +71,7 @@ export function LandingHero({
       {!reduced ? (
         <div className="landing-hero-fx" aria-hidden="true">
           <Aurora
-            colorStops={["#0B7A76", "#11A5A0", "#F7C23E", "#D7402B"]}
+            colorStops={["#14211D", "#0B5D4B", "#E8A33D", "#F7F5EF"]}
             direction="top"
             lightMode
             mouseInteraction
@@ -127,7 +127,7 @@ export function LandingHero({
             threshold={0.01}
             trigger="mount"
             initialOpacity={0}
-            className="mt-3 max-w-xl text-base leading-7 text-ink-muted md:text-lg md:leading-8"
+            className="mt-3 max-w-xl text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink-muted"
           >
             Learning paths, implementation guidance, and career support for
             businesses, professionals, developers, and learners exploring Odoo
