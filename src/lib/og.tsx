@@ -24,7 +24,7 @@ export function renderOgImage({
           justifyContent: "space-between",
           padding: "56px 64px",
           background:
-            "linear-gradient(145deg, #14211D 0%, #0B7A76 55%, #B3321F 100%)",
+            "linear-gradient(145deg, #14211D 0%, #0B5D4B 55%, #084A3C 100%)",
           color: "#ffffff",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -39,31 +39,31 @@ export function renderOgImage({
             letterSpacing: "-0.02em",
           }}
         >
-          <div style={{ display: "flex", gap: 6 }}>
+          <div style={{ display: "flex", gap: 4, alignItems: "flex-end" }}>
             <div
               style={{
-                width: 14,
-                height: 14,
-                borderRadius: 999,
-                background: "#D7402B",
+                width: 12,
+                height: 12,
+                borderRadius: 3,
+                background: "#0B5D4B",
               }}
             />
             <div
               style={{
-                width: 14,
-                height: 14,
-                borderRadius: 999,
-                background: "#11A5A0",
-                marginLeft: -6,
+                width: 12,
+                height: 12,
+                borderRadius: 3,
+                background: "#0B5D4B",
+                marginBottom: 8,
               }}
             />
             <div
               style={{
-                width: 14,
-                height: 14,
-                borderRadius: 999,
-                background: "#F7C23E",
-                marginLeft: -6,
+                width: 12,
+                height: 12,
+                borderRadius: 3,
+                background: "#E8A33D",
+                marginBottom: 16,
               }}
             />
           </div>
@@ -77,8 +77,8 @@ export function renderOgImage({
               alignSelf: "flex-start",
               padding: "8px 16px",
               borderRadius: 999,
-              background: "rgba(251, 243, 227, 0.16)",
-              color: "#FBF3E3",
+              background: "rgba(247, 245, 239, 0.16)",
+              color: "#F7F5EF",
               fontSize: 22,
               fontWeight: 500,
             }}
@@ -103,7 +103,7 @@ export function renderOgImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: "#FBF3E3",
+            color: "#F7F5EF",
             fontSize: 22,
           }}
         >

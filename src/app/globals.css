@@ -16,28 +16,29 @@
 :root {
   color-scheme: light;
 
-  /* Color — Direction C: Rickshaw Art (Vermilion / Turquoise / Marigold) */
-  --bg: #fbf3e3;
+  /* Color — Primary: Deep Delta Green / Marigold (rising-path symbol) */
+  --bg: #f7f5ef;
   --surface: #ffffff;
-  --surface-sunken: #f0e6d4;
+  --surface-sunken: #e4ede9;
   --ink: #14211d;
   --ink-muted: #3d524c;
-  --line: #e0d4c0;
-  --brand: #b3321f; /* Vermilion Deep — buttons, links, small coloured text */
-  --brand-deep: #14211d; /* Ink — dark panels / footer */
-  --brand-tint: #f3e8d6;
-  --accent: #11a5a0; /* Turquoise — Business path fills (ink text on top) */
-  --accent-deep: #0b7a76; /* Turquoise Deep — links / small coloured text */
-  --accent-gold: #f7c23e; /* Marigold — Developer path fills */
-  --brand-bright: #d7402b; /* Vermilion — large graphics only */
-  --path-business: var(--accent);
-  --path-professional: var(--brand);
-  --path-developer: var(--accent-gold);
-  --focus: #0b7a76;
+  --line: #d6e0dc;
+  --brand: #0b5d4b; /* Deep Delta Green — CTAs, links, Business path */
+  --brand-deep: #084a3c; /* Hover / dark panels / Developer path */
+  --brand-tint: #e8f2ee;
+  --accent: #e8a33d; /* Marigold — fills (ink text on top) */
+  --accent-deep: #084a3c; /* Small coloured text / links */
+  --accent-gold: #e8a33d; /* Professional path */
+  --brand-bright: #e8a33d; /* Large graphics only */
+  --signal: #c8442b; /* Rare alerts — never primary buttons */
+  --path-business: var(--brand);
+  --path-professional: var(--accent-gold);
+  --path-developer: var(--brand-deep);
+  --focus: #0b5d4b;
   --on-brand: #ffffff;
 
-  /* Typography — Poppins + Noto Sans (avoid Inter; Odoo uses it) */
-  --font-display-family: var(--font-poppins), var(--font-anek-bangla),
+  /* Typography — Plus Jakarta Sans + Noto Sans (avoid Inter; Odoo uses it) */
+  --font-display-family: var(--font-plus-jakarta), var(--font-anek-bangla),
     "Noto Sans Bengali", system-ui, sans-serif;
   --font-body-family: var(--font-noto-sans), var(--font-hind),
     var(--font-noto-bengali), "Noto Sans Bengali", system-ui, sans-serif;
@@ -142,6 +143,7 @@
   --color-accent-deep: var(--accent-deep);
   --color-accent-gold: var(--accent-gold);
   --color-brand-bright: var(--brand-bright);
+  --color-signal: var(--signal);
   --color-path-business: var(--path-business);
   --color-path-professional: var(--path-professional);
   --color-path-developer: var(--path-developer);
@@ -387,7 +389,7 @@
   }
 
   .input-field-error {
-    border-color: var(--accent);
+    border-color: var(--signal);
   }
 }
 
@@ -1321,7 +1323,7 @@
 }
 
 .shortlist-pips[data-tone="warn"] .shortlist-pip[data-on="true"] {
-  background: var(--accent);
+  background: var(--signal);
 }
 
 .shortlist-verdict-label {
@@ -1331,7 +1333,7 @@
 }
 
 .shortlist-verdict[data-tone="warn"] .shortlist-verdict-label {
-  color: color-mix(in srgb, var(--ink) 82%, var(--accent));
+  color: color-mix(in srgb, var(--ink) 82%, var(--signal));
 }
 
 .shortlist-footnote {

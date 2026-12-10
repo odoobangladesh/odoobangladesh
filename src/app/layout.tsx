@@ -4,7 +4,7 @@ import {
   Hind_Siliguri,
   Noto_Sans,
   Noto_Sans_Bengali,
-  Poppins,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
 import "./globals.css";
 import "./landing.css";
@@ -17,8 +17,8 @@ import { SiteJsonLd } from "@/components/site-jsonld";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { siteConfig } from "@/lib/site";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
@@ -51,7 +51,7 @@ const notoSansBengali = Noto_Sans_Bengali({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#14211D",
+  themeColor: "#0B5D4B",
 };
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   alternates: { canonical: "/" },
-  // Icons from app/ file conventions: favicon.ico, icon.svg, apple-icon.png (Rickshaw kit C)
+  // Icons from app/ file conventions: favicon.ico, icon.svg, apple-icon.png (Primary brand kit)
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/odoo-bangladesh-Rickshaw-kit-c/og-image-1200x630.png",
+        url: "/odoo-bangladesh-Primary-brand-kit/logo-primary-1200.png",
         width: 1200,
         height: 630,
         alt: siteConfig.name,
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/odoo-bangladesh-Rickshaw-kit-c/og-image-1200x630.png"],
+    images: ["/odoo-bangladesh-Primary-brand-kit/logo-primary-1200.png"],
   },
 };
 
@@ -95,7 +95,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${notoSans.variable} ${anekBangla.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
+      className={`${plusJakarta.variable} ${notoSans.variable} ${anekBangla.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg text-ink">
         {/* No-JS: keep motion targets visible when CSS assumes `.js` is present. */}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 
-const KIT = "/odoo-bangladesh-Rickshaw-kit-c";
+const KIT = "/odoo-bangladesh-Primary-brand-kit/odoo-bd-brand/assets/logo";
 
 const LOGO = {
   primary: `${KIT}/logo-primary.svg`,
@@ -13,7 +13,7 @@ const LOGO = {
   stackedMonoInk: `${KIT}/logo-stacked-mono-ink.svg`,
   stackedMonoWhite: `${KIT}/logo-stacked-mono-white.svg`,
   symbol: `${KIT}/logo-symbol.svg`,
-  symbolBold: `${KIT}/logo-symbol-bold.svg`,
+  symbolBold: `${KIT}/logo-symbol.svg`,
   symbolReversed: `${KIT}/logo-symbol-reversed.svg`,
   symbolMonoInk: `${KIT}/logo-symbol-mono-ink.svg`,
   symbolMonoWhite: `${KIT}/logo-symbol-mono-white.svg`,
@@ -35,7 +35,7 @@ export type SiteLogoTone = "color" | "monoGreen" | "monoBlack" | "onDark";
 type SiteLogoProps = {
   variant?: SiteLogoVariant;
   /**
-   * `onDark` → reversed lockup on Ink panels; mono-white on vermilion / turquoise / photos.
+   * `onDark` → reversed lockup on Ink panels; mono-white on green / photo panels.
    * `monoGreen` / `monoBlack` → mono-ink (print / stamps on light).
    */
   tone?: SiteLogoTone;
@@ -134,7 +134,7 @@ export function SiteLogo({
 }
 
 type SiteBrandLockupProps = {
-  /** Dark / ink bands: reversed colour lockup (never full-colour on vermilion/turquoise). */
+  /** Dark / ink bands: reversed colour lockup (never full-colour on deep-green bands). */
   onDark?: boolean;
   priority?: boolean;
   onNavigate?: () => void;

@@ -17,8 +17,8 @@ export function SiteJsonLd() {
     name: siteConfig.name,
     url: base,
     email: siteConfig.contactEmail,
-    logo: `${base}/odoo-bangladesh-Rickshaw-kit-c/logo-primary.svg`,
-    image: `${base}/odoo-bangladesh-Rickshaw-kit-c/logo-primary-1200.png`,
+    logo: `${base}/odoo-bangladesh-Primary-brand-kit/odoo-bd-brand/assets/logo/lockup-primary.svg`,
+    image: `${base}/odoo-bangladesh-Primary-brand-kit/logo-primary-1200.png`,
   };
 
   const website = {

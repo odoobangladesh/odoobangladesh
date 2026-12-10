@@ -1,0 +1,22 @@
+/**
+ * Odoo Bangladesh — Primary (Deep Delta Green / rising-path symbol)
+ * Import after :root in the app, or copy variables into globals.css.
+ */
+:root {
+  --obd-green: #0b5d4b;
+  --obd-green-deep: #084a3c;
+  --obd-marigold: #e8a33d;
+  --obd-signal: #c8442b;
+  --obd-ink: #14211d;
+  --obd-ink-muted: #3d524c;
+  --obd-paper: #f7f5ef;
+  --obd-mist: #e4ede9;
+  --obd-line: #d6e0dc;
+  --obd-white: #ffffff;
+  --obd-on-brand: #ffffff;
+
+  /* Path tags (always pair with a text label) */
+  --obd-path-business: var(--obd-green);
+  --obd-path-professional: var(--obd-marigold);
+  --obd-path-developer: var(--obd-ink);
+}
