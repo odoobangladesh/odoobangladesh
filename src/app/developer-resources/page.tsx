@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { SurfaceShell } from "@/components/surface-shell";
 import { LinkTiles, PageIntro } from "@/components/visual-ui";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function DeveloperResourcesPage() {
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="docs" className="site-container section-y">
       <PageIntro
         title="Odoo developer resources"
         description="A curated, community-first starting point for technical learners in Bangladesh."
@@ -48,6 +49,6 @@ export default function DeveloperResourcesPage() {
           Book a free career consultation
         </Link>
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

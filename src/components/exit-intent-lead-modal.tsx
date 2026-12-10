@@ -2,14 +2,23 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ERP_CHECKLIST_UNLOCK_KEY,
   ResourceEmailGate,
 } from "@/components/resource-email-gate";
+import { isCommercialPath } from "@/lib/surface";
 
 const STORAGE_KEY = "obd_exit_intent_dismissed_v1";
 
+function exitIntentAllowed(pathname: string | null): boolean {
+  const path = pathname ?? "/";
+  return path === "/" || isCommercialPath(path);
+}
+
 export function ExitIntentLeadModal() {
+  const pathname = usePathname();
+  const allowed = exitIntentAllowed(pathname);
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [canShow, setCanShow] = useState(false);
@@ -26,13 +35,13 @@ export function ExitIntentLeadModal() {
   }, []);
 
   useEffect(() => {
-    if (!canShow) return;
+    if (!canShow || !allowed) return;
     const onMouseOut = (e: MouseEvent) => {
       if (e.clientY <= 0) setOpen(true);
     };
     window.addEventListener("mouseout", onMouseOut);
     return () => window.removeEventListener("mouseout", onMouseOut);
-  }, [canShow]);
+  }, [canShow, allowed]);
 
   useEffect(() => {
     if (!open) return;
@@ -77,7 +86,7 @@ export function ExitIntentLeadModal() {
     }, 150);
   }
 
-  if (!open) return null;
+  if (!open || !allowed) return null;
 
   return (
     <div
@@ -108,7 +117,7 @@ export function ExitIntentLeadModal() {
             </div>
             <p className="mt-1 text-sm text-ink-muted">
               Educational resource first. Leave your email to unlock the
-              checklist. A Binary Quest consultation is optional afterward.
+              checklist. A consultation is optional afterward.
             </p>
           </div>
           <button
@@ -143,8 +152,8 @@ export function ExitIntentLeadModal() {
             </Link>
           </div>
           <p className="mt-3 text-xs text-ink-muted">
-            Portal content is community education. Implementation quotes come
-            from Binary Quest after discovery—only if you want them.
+            Portal content is community education. Implementation quotes follow
+            a short discovery—only if you want them.
           </p>
         </ResourceEmailGate>
       </div>

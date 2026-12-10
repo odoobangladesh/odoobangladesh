@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import CountUp from "@/components/react-bits/CountUp/CountUp";
+import { brandHeroOrbColors } from "@/lib/brand";
 import { readLastGuide, type LastGuide } from "@/lib/last-guide";
 
 const Orb = dynamic(() => import("@/components/react-bits/Orb/Orb"), {
@@ -78,8 +79,8 @@ export function DecisionOrb({
         {!reduced ? (
           <div className="decision-hub-glow" aria-hidden="true">
             <Orb
-              colors={["#0A6B4F", "#064634", "#DDF1E8"]}
-              hue={152}
+              colors={[...brandHeroOrbColors]}
+              hue={0}
               backgroundColor="transparent"
               size={1}
               glow={0.28}

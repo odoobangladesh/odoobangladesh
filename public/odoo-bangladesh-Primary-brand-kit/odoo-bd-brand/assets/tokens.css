@@ -1,0 +1,18 @@
+/* Odoo Bangladesh design tokens */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&family=Hind+Siliguri:wght@500;600&display=swap");
+:root{
+  --ob-green:#0B5D4B;   /* Deep Delta Green: primary */
+  --ob-marigold:#E8A33D;/* accent: fills only */
+  --ob-ink:#14211D;     /* text, dark surfaces */
+  --ob-paper:#F7F5EF;   /* page background */
+  --ob-mist:#E4EDE9;    /* cards, dividers */
+  --ob-muted:#3D4D48;   /* secondary text */
+  --ob-font-latin:'Plus Jakarta Sans',Inter,system-ui,sans-serif;
+  --ob-font-bangla:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
+  --ob-radius:12px;
+}
+body{background:var(--ob-paper);color:var(--ob-ink);font:500 16px/1.5 var(--ob-font-latin)}
+:lang(bn){font-family:var(--ob-font-bangla);line-height:1.6}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+:lang(bn) :is(h1,h2,h3){font-weight:600;letter-spacing:0}
+a{color:var(--ob-green)}

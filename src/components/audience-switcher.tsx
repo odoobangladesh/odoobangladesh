@@ -10,6 +10,30 @@ export type AudienceTab = {
   links: { href: string; title: string; description: string; icon?: IconKey }[];
 };
 
+/** Path colours (Direction C §6.2): Business = turquoise, Professional = vermilion, Developer = yellow. */
+const PATH_STYLE: Record<
+  string,
+  { selected: string; idle: string }
+> = {
+  business: {
+    selected: "border-path-business bg-path-business text-ink",
+    idle: "border-line bg-surface text-ink hover:border-path-business",
+  },
+  professional: {
+    selected: "border-path-professional bg-path-professional text-on-brand",
+    idle: "border-line bg-surface text-ink hover:border-path-professional",
+  },
+  developer: {
+    selected: "border-path-developer bg-path-developer text-ink",
+    idle: "border-line bg-surface text-ink hover:border-path-developer",
+  },
+};
+
+const DEFAULT_PATH = {
+  selected: "border-path-business bg-path-business text-ink",
+  idle: "border-line bg-surface text-ink hover:border-path-business",
+};
+
 /** Tabbed audience map with directory rows — no square card grid. */
 export function AudienceSwitcher({
   tabs,
@@ -58,6 +82,7 @@ export function AudienceSwitcher({
       >
         {tabs.map((tab, index) => {
           const selected = tab.id === active.id;
+          const style = PATH_STYLE[tab.id] ?? DEFAULT_PATH;
           return (
             <button
               key={tab.id}
@@ -71,9 +96,7 @@ export function AudienceSwitcher({
               aria-controls={`${baseId}-panel-${tab.id}`}
               tabIndex={selected ? 0 : -1}
               className={`rounded-[var(--radius-control)] border px-4 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-[var(--dur-fast)] ${
-                selected
-                  ? "border-brand bg-brand text-on-brand"
-                  : "border-line bg-surface text-ink hover:border-brand"
+                selected ? style.selected : style.idle
               }`}
               onClick={() => setActiveId(tab.id)}
               onKeyDown={(e) => onTabKeyDown(e, index)}
@@ -97,6 +120,9 @@ export function AudienceSwitcher({
             tabIndex={0}
           >
             <p className="max-w-2xl text-sm leading-6 text-ink-muted">
+              <span className="mr-2 inline-flex items-center rounded-[var(--radius-control)] border border-line bg-surface-sunken px-2 py-0.5 text-xs font-medium text-ink">
+                {tab.label}
+              </span>
               {tab.summary}
             </p>
             <div className="mt-4">

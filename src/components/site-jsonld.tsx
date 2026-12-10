@@ -1,5 +1,6 @@
 import "server-only";
 
+import { brandAsset, brandKit } from "@/lib/brand";
 import { siteConfig } from "@/lib/site";
 
 function jsonLd(data: unknown) {
@@ -17,17 +18,8 @@ export function SiteJsonLd() {
     name: siteConfig.name,
     url: base,
     email: siteConfig.contactEmail,
-    logo: `${base}/icons/ob-horizontal.svg`,
-    image: `${base}/icons/ob-og.png`,
-    sameAs: [siteConfig.social.linkedin, siteConfig.social.facebook],
-    parentOrganization: {
-      "@type": "Organization",
-      name: siteConfig.operator.name,
-      url: siteConfig.operator.url,
-      email: siteConfig.operator.email,
-      telephone: siteConfig.operator.phone,
-      address: siteConfig.operator.address,
-    },
+    logo: `${base}${brandAsset(brandKit.logo.lockupPrimary)}`,
+    image: `${base}${brandAsset(brandKit.logo.lockupPrimary)}`,
   };
 
   const website = {
@@ -49,4 +41,3 @@ export function SiteJsonLd() {
     </>
   );
 }
-

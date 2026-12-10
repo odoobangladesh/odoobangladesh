@@ -13,11 +13,10 @@ export type ChartSlice = {
 
 const PALETTE = [
   "var(--brand)",
-  "var(--brand-deep)",
-  "#1F7AE0",
-  "#0A8F6C",
-  "#3D7A68",
-  "#5B9A86",
+  "var(--ink)",
+  "var(--accent-gold)",
+  "var(--ink-muted)",
+  "var(--surface-sunken)",
 ];
 
 function ChartHeader({
@@ -312,7 +311,7 @@ export function GroupedBars({
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="text-sm font-semibold text-ink hover:text-brand"
+                  className="text-sm font-semibold text-ink hover:text-accent-deep"
                 >
                   {item.label}
                 </Link>

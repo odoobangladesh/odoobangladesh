@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/inquiry-form";
 import { PackageCta } from "@/components/package-cta";
+import { SurfaceShell } from "@/components/surface-shell";
 import { FeatureRows, PageIntro } from "@/components/visual-ui";
 import { ogImagePath } from "@/lib/og";
 import { getPackage, packagePaths, packages } from "@/lib/packages";
-import { siteConfig } from "@/lib/site";
 
 export function generateStaticParams() {
   return packagePaths();
@@ -51,7 +51,7 @@ export default async function PackageDetailPage({
   if (!pkg) notFound();
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="commercial" className="site-container section-y">
       <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
         <Link href="/packages" className="hover:text-ink hover:underline">
           Packages
@@ -113,12 +113,14 @@ export default async function PackageDetailPage({
 
         <aside className="space-y-4 lg:col-span-5">
           <PackageCta packageSlug={pkg.slug} label={pkg.ctaLabel} />
-          <InquiryForm
-            defaultInterest={
-              pkg.slug === "care-plan" ? "care-plan" : "talk-to-specialist"
-            }
-            defaultPackage={pkg.slug}
-          />
+          <div className="consultation-band-inner">
+            <InquiryForm
+              defaultInterest={
+                pkg.slug === "care-plan" ? "care-plan" : "talk-to-specialist"
+              }
+              defaultPackage={pkg.slug}
+            />
+          </div>
 
           {pkg.relatedIndustries.length > 0 ? (
             <div className="card-standard p-6">
@@ -129,7 +131,7 @@ export default async function PackageDetailPage({
                 {pkg.relatedIndustries.map((l) => (
                   <li key={l.href}>
                     <Link
-                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-brand"
+                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-accent-deep"
                       href={l.href}
                     >
                       <span>{l.label}</span>
@@ -153,7 +155,7 @@ export default async function PackageDetailPage({
                 {pkg.relatedGuides.map((l) => (
                   <li key={l.href}>
                     <Link
-                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-brand"
+                      className="group flex items-center justify-between border-b border-line py-3 text-ink last:border-b-0 hover:text-accent-deep"
                       href={l.href}
                     >
                       <span>{l.label}</span>
@@ -171,25 +173,9 @@ export default async function PackageDetailPage({
           ) : null}
 
           <div className="card-standard p-6 text-sm leading-6 text-ink-muted">
-            Delivered by{" "}
-            <a
-              className="btn-tertiary"
-              href={siteConfig.operator.odooPartnerUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {siteConfig.operator.name}
-            </a>
-            , Odoo implementation partner for Bangladesh. Case studies:{" "}
-            <a
-              className="btn-tertiary"
-              href={siteConfig.sisterSites.binaryquest.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              binaryquest.com
-            </a>
-            .
+            Fixed-scope package overview for Bangladesh. Request a consultation
+            when you want a scoped quote after discovery. This portal stays
+            educational and is not affiliated with Odoo S.A.
           </div>
         </aside>
       </div>
@@ -213,6 +199,6 @@ export default async function PackageDetailPage({
             ))}
         </div>
       </section>
-    </div>
+    </SurfaceShell>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/inquiry-form";
 import { JsonLd } from "@/components/json-ld";
+import { SurfaceShell } from "@/components/surface-shell";
 import { PageIntro } from "@/components/visual-ui";
 import {
   communityEvents,
@@ -90,7 +91,7 @@ export default async function EventDetailPage({
   const defaultMessage = `Webinar registration interest: ${event.title} (${event.slug})`;
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="learn" className="site-container section-y">
       <JsonLd data={schemas} />
       <PageIntro
         eyebrow="Events & webinars"
@@ -112,7 +113,7 @@ export default async function EventDetailPage({
           {event.recordingUrl ? (
             <a
               href={event.recordingUrl}
-              className="text-brand underline underline-offset-4"
+              className="text-accent-deep underline underline-offset-4"
               target="_blank"
               rel="noreferrer"
             >
@@ -122,7 +123,7 @@ export default async function EventDetailPage({
           {event.recapPath ? (
             <Link
               href={event.recapPath}
-              className="text-brand underline underline-offset-4"
+              className="text-accent-deep underline underline-offset-4"
             >
               Written follow-up
             </Link>
@@ -145,7 +146,7 @@ export default async function EventDetailPage({
           <p className="mt-4 text-sm">
             <Link
               href="/events"
-              className="font-medium text-brand underline underline-offset-4"
+              className="font-medium text-accent-deep underline underline-offset-4"
             >
               ← All events
             </Link>
@@ -156,6 +157,6 @@ export default async function EventDetailPage({
           defaultMessage={defaultMessage}
         />
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

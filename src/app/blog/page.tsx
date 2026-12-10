@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { SurfaceShell } from "@/components/surface-shell";
 import { PageIntro } from "@/components/visual-ui";
 import { listDocs } from "@/lib/content";
 
@@ -16,7 +17,7 @@ export default async function BlogIndexPage() {
   );
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="docs" className="site-container section-y">
       <PageIntro
         title="Odoo Blog"
         description="Neutral, Bangladesh-focused guides to help you learn Odoo, plan ERP implementations, and build your career."
@@ -47,6 +48,6 @@ export default async function BlogIndexPage() {
           No posts yet. Add MDX files in <code>content/blog</code>.
         </div>
       ) : null}
-    </div>
+    </SurfaceShell>
   );
 }

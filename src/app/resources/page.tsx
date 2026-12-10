@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SurfaceShell } from "@/components/surface-shell";
 import { PageIntro } from "@/components/visual-ui";
 import { listDocs } from "@/lib/content";
 
@@ -14,7 +15,7 @@ export default async function ResourcesIndexPage() {
   const resources = await listDocs("resources");
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="docs" className="site-container section-y">
       <PageIntro
         eyebrow="Downloads & worksheets"
         title="Resources"
@@ -36,6 +37,6 @@ export default async function ResourcesIndexPage() {
           </li>
         ))}
       </ul>
-    </div>
+    </SurfaceShell>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import { SurfaceShell } from "@/components/surface-shell";
 import { FeatureRows, PageIntro } from "@/components/visual-ui";
 import { listDocs } from "@/lib/content";
 
@@ -16,7 +17,7 @@ export default async function FunctionalTrainingPage() {
   );
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="learn" className="site-container section-y">
       <div className="grid gap-8 md:grid-cols-12">
         <div className="md:col-span-7">
           <PageIntro
@@ -76,7 +77,7 @@ export default async function FunctionalTrainingPage() {
               {topics.map((t) => (
                 <Link
                   key={t.slug}
-                  className="group flex items-center justify-between border-b border-line py-3 text-sm text-ink last:border-b-0 hover:text-brand"
+                  className="group flex items-center justify-between border-b border-line py-3 text-sm text-ink last:border-b-0 hover:text-accent-deep"
                   href={`/training/functional/${t.slug}`}
                 >
                   <span>{t.title}</span>
@@ -97,6 +98,6 @@ export default async function FunctionalTrainingPage() {
           </div>
         </aside>
       </div>
-    </div>
+    </SurfaceShell>
   );
 }

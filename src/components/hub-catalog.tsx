@@ -18,11 +18,13 @@ const ALL = "all";
 export function HubCatalog({
   items,
   collections,
+  initialQuery = "",
 }: {
   items: HubCatalogItem[];
   collections: { id: string; label: string }[];
+  initialQuery?: string;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [collection, setCollection] = useState(ALL);
 
   const filtered = useMemo(() => {

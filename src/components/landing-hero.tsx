@@ -7,6 +7,7 @@ import BlurText from "@/components/react-bits/BlurText/BlurText";
 import FadeContent from "@/components/react-bits/FadeContent/FadeContent";
 import { CtaSpark } from "@/components/cta-spark";
 import { DecisionOrb } from "@/components/decision-orb";
+import { brandHeroAuroraStops } from "@/lib/brand";
 
 const Aurora = dynamic(
   () => import("@/components/react-bits/Aurora/Aurora"),
@@ -71,20 +72,20 @@ export function LandingHero({
       {!reduced ? (
         <div className="landing-hero-fx" aria-hidden="true">
           <Aurora
-            colorStops={["#064634", "#0A6B4F", "#1A8F6E", "#0A6B4F"]}
+            colorStops={[...brandHeroAuroraStops]}
             direction="top"
             lightMode
             mouseInteraction
             intro
             layers={2}
-            amplitude={1.15}
-            blend={0.62}
-            speed={0.7}
-            height={0.52}
-            scale={1.05}
-            glow={0.75}
-            brightness={1.15}
-            opacity={0.9}
+            amplitude={0.95}
+            blend={0.48}
+            speed={0.65}
+            height={0.48}
+            scale={1.02}
+            glow={0.55}
+            brightness={1}
+            opacity={0.82}
             className="h-full w-full"
           />
         </div>
@@ -127,7 +128,7 @@ export function LandingHero({
             threshold={0.01}
             trigger="mount"
             initialOpacity={0}
-            className="mt-3 max-w-xl text-base leading-7 text-ink-muted md:text-lg md:leading-8"
+            className="mt-3 max-w-xl text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink-muted"
           >
             Learning paths, implementation guidance, and career support for
             businesses, professionals, developers, and learners exploring Odoo
@@ -144,6 +145,7 @@ export function LandingHero({
                 key={id}
                 type="button"
                 className="audience-dial-btn"
+                data-path={id}
                 aria-pressed={audience === id}
                 onClick={() => setAudience(id)}
               >
@@ -171,8 +173,8 @@ export function LandingHero({
             </Link>
           </FadeContent>
 
-          <p className="mt-5 text-xs leading-5 text-ink-muted">
-            Independent community portal. Not affiliated with Odoo S.A.
+          <p className="mt-5 text-[length:var(--text-body)] leading-[var(--leading-body)] text-ink">
+            Independent community platform · Not affiliated with Odoo S.A.
           </p>
         </div>
 

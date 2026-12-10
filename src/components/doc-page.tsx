@@ -53,6 +53,8 @@ import { bnMirrorForEnglishPath, languageAlternates } from "@/lib/i18n";
 import { ogImagePath } from "@/lib/og";
 import { siteConfig } from "@/lib/site";
 import { extractToc } from "@/lib/toc";
+import { SurfaceShell } from "@/components/surface-shell";
+import { surfaceForCollection } from "@/lib/surface";
 
 const COMMERCIAL_COLLECTIONS = new Set<Collection>([
   "industries",
@@ -229,20 +231,22 @@ export async function DocPage({ doc }: { doc: ContentDoc }) {
       {showConsultation ? (
         <ConsultationBand
           title="Request a consultation"
-          description={`Educational first. When you need scoped implementation help, ${siteConfig.operator.name} follows up with source tagged as ${siteConfig.leadSource}.`}
+          description="Educational first. When you need scoped implementation help, request a consultation and our team follows up with clear next steps."
           defaultInterest={commercialInterest(doc.collection)}
         />
       ) : null}
     </>
   );
 
+  const surface = surfaceForCollection(doc.collection);
+
   return (
-    <>
+    <SurfaceShell surface={surface}>
       <ReadingProgress />
       <RememberGuide href={doc.path} title={doc.title} />
       <Wrapper
         id="doc-article"
-        className="site-container grid gap-10 py-10 lg:grid-cols-[minmax(0,720px)_240px] lg:justify-center"
+        className="site-container doc-article-grid grid gap-10 py-10 lg:grid-cols-[minmax(0,720px)_240px] lg:justify-center"
       >
         <div className="min-w-0">
           <JsonLd data={docSchemas(doc)} />
@@ -263,7 +267,7 @@ export async function DocPage({ doc }: { doc: ContentDoc }) {
               </li>
             </ol>
           </nav>
-          <header className="mt-4">
+          <header className="page-intro mt-4">
             <h1 className="font-display text-[length:var(--text-h1)] font-bold tracking-[var(--tracking-h1)] text-ink">
               {doc.title}
             </h1>
@@ -305,6 +309,6 @@ export async function DocPage({ doc }: { doc: ContentDoc }) {
           <DocToc items={toc} />
         </aside>
       </Wrapper>
-    </>
+    </SurfaceShell>
   );
 }

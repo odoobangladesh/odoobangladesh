@@ -1,7 +1,38 @@
 import { ImageResponse } from "next/og";
+import { brandColors } from "@/lib/brand";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_CONTENT_TYPE = "image/png";
+
+/** Rickshaw rosette — matches Direction C symbol in the logo kit. */
+function RickshawRosette({ size = 48 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 56 56"
+      aria-hidden
+      style={{ flex: "none" }}
+    >
+      <g transform="translate(28 28)">
+        <ellipse rx={7} ry={20} fill={brandColors.vermilion} />
+        <ellipse
+          rx={7}
+          ry={20}
+          fill={brandColors.turquoise}
+          transform="rotate(60)"
+        />
+        <ellipse
+          rx={7}
+          ry={20}
+          fill={brandColors.yellow}
+          transform="rotate(120)"
+        />
+        <circle r={6} fill={brandColors.white} />
+      </g>
+    </svg>
+  );
+}
 
 export function renderOgImage({
   title,
@@ -23,8 +54,8 @@ export function renderOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 64px",
-          background: "linear-gradient(145deg, #064634 0%, #0a6b4f 55%, #0d1b16 100%)",
-          color: "#ffffff",
+          background: brandColors.ink,
+          color: brandColors.white,
           fontFamily: "system-ui, sans-serif",
         }}
       >
@@ -32,20 +63,13 @@ export function renderOgImage({
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 12,
+            gap: 16,
             fontSize: 28,
-            fontWeight: 600,
+            fontWeight: 700,
             letterSpacing: "-0.02em",
           }}
         >
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 999,
-              background: "#DDF1E8",
-            }}
-          />
+          <RickshawRosette size={48} />
           Odoo Bangladesh
         </div>
 
@@ -56,10 +80,10 @@ export function renderOgImage({
               alignSelf: "flex-start",
               padding: "8px 16px",
               borderRadius: 999,
-              background: "rgba(221, 241, 232, 0.16)",
-              color: "#DDF1E8",
+              background: brandColors.turquoiseDeep,
+              color: brandColors.white,
               fontSize: 22,
-              fontWeight: 500,
+              fontWeight: 600,
             }}
           >
             {safeLabel}
@@ -82,7 +106,7 @@ export function renderOgImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            color: "#DDF1E8",
+            color: brandColors.cream,
             fontSize: 22,
           }}
         >

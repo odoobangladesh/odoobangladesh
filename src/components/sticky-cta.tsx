@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CtaSpark } from "@/components/cta-spark";
+import { isCommercialPath } from "@/lib/surface";
 import { withStoredUtms } from "@/lib/utm";
 
 type StickyIntent = {
@@ -17,25 +18,6 @@ const COST_LANDINGS = [
   "/odoo-implementation-cost-bangladesh",
   "/odoo-pricing-bangladesh",
 ];
-
-const COMMERCIAL_PREFIXES = [
-  "/packages",
-  "/industries",
-  "/comparisons",
-  "/pricing-guide",
-  ...COST_LANDINGS,
-  "/odoo-partners-bangladesh",
-  "/odoo-for-garments-industry",
-  "/odoo-accounting-bangladesh",
-  "/open-source-erp-bangladesh",
-  "/odoo-vs-erpnext",
-];
-
-function isCommercialPath(pathname: string): boolean {
-  return COMMERCIAL_PREFIXES.some(
-    (p) => pathname === p || pathname.startsWith(`${p}/`),
-  );
-}
 
 function intentForPath(pathname: string | null): StickyIntent {
   const path = pathname ?? "/";
@@ -66,9 +48,9 @@ function intentForPath(pathname: string | null): StickyIntent {
   ) {
     const onPackages = path.startsWith("/packages");
     return {
-      title: "Talk to a specialist",
+      title: "Talk to Odoo Bangladesh",
       subtitle: onPackages
-        ? "Scoped discovery with Binary Quest."
+        ? "Scoped discovery for your package path."
         : "Request guidance on scope and cost.",
       href: "/contact?interest=talk-to-specialist",
       button: onPackages ? "Talk" : "Request",
@@ -97,18 +79,29 @@ function intentForPath(pathname: string | null): StickyIntent {
   };
 }
 
+function stickyAllowed(pathname: string | null): boolean {
+  const path = pathname ?? "/";
+  return path === "/" || isCommercialPath(path);
+}
+
 export function StickyCta() {
   const pathname = usePathname();
   const intent = intentForPath(pathname);
   const commercial = isCommercialPath(pathname ?? "/");
+  const allowed = stickyAllowed(pathname);
   const [visible, setVisible] = useState(false);
   const [href, setHref] = useState(intent.href);
 
   useEffect(() => {
-    setHref(withStoredUtms(intent.href));
+    const id = requestAnimationFrame(() => {
+      setHref(withStoredUtms(intent.href));
+    });
+    return () => cancelAnimationFrame(id);
   }, [intent.href]);
 
   useEffect(() => {
+    if (!allowed) return;
+
     const hero = document.getElementById("hero");
     const footer = document.querySelector("footer");
 
@@ -135,32 +128,52 @@ export function StickyCta() {
       window.removeEventListener("resize", update);
       window.visualViewport?.removeEventListener("resize", update);
     };
-  }, []);
+  }, [allowed]);
+
+  const show = allowed && visible;
+
+  if (!allowed) {
+    return (
+      <div
+        data-sticky-cta="hidden"
+        className="pointer-events-none fixed bottom-0 left-0 right-0 z-40 translate-y-[120%]"
+        aria-hidden="true"
+      />
+    );
+  }
 
   return (
     <div
-      data-sticky-cta={visible ? "visible" : "hidden"}
-      className={`fixed bottom-0 left-0 right-0 z-40 px-[var(--gutter)] pb-[max(var(--gutter),env(safe-area-inset-bottom))] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+      data-sticky-cta={show ? "visible" : "hidden"}
+      className={`sticky-cta-shell fixed bottom-0 left-0 right-0 z-40 transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
         commercial ? "" : "md:hidden"
       } ${
-        visible ? "translate-y-0" : "pointer-events-none translate-y-[120%]"
+        show ? "translate-y-0" : "pointer-events-none translate-y-[120%]"
       }`}
-      aria-hidden={!visible}
+      aria-hidden={!show}
     >
-      <div className="glass-surface mx-auto flex w-full max-w-xl items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line p-3 shadow-3">
-        <div className="min-w-0">
-          <div className="truncate text-sm font-medium text-ink">
-            {intent.title}
+      <div className="sticky-cta-bar">
+        <div className="site-container flex items-center justify-between gap-[var(--space-4)] py-[var(--space-3)]">
+          <div className="flex min-w-0 items-center gap-[var(--space-3)]">
+            <span className="sticky-cta-mark" aria-hidden="true" />
+            <div className="min-w-0">
+              <p className="truncate font-display text-sm font-semibold tracking-tight text-ink">
+                {intent.title}
+              </p>
+              <p className="mt-0.5 truncate text-xs leading-5 text-ink-muted">
+                {intent.subtitle}
+              </p>
+            </div>
           </div>
-          <div className="truncate text-xs text-ink-muted">
-            {intent.subtitle}
-          </div>
+          <CtaSpark magnet={false}>
+            <Link
+              href={href}
+              className="btn-primary h-10 shrink-0 px-[var(--space-5)] text-sm"
+            >
+              {intent.button}
+            </Link>
+          </CtaSpark>
         </div>
-        <CtaSpark magnet={false}>
-          <Link href={href} className="btn-primary h-10 shrink-0 px-4 text-xs">
-            {intent.button}
-          </Link>
-        </CtaSpark>
       </div>
     </div>
   );

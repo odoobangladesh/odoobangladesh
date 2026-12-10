@@ -1,0 +1,16 @@
+:root{
+  --brand-vermilion:#D7402B;      /* logo, large graphics, illustration */
+  --brand-turquoise:#11A5A0;      /* logo, fills (ink text on top) */
+  --brand-yellow:#F7C23E;         /* logo, highlights (ink text on top) */
+  --brand-vermilion-deep:#B3321F; /* buttons (white text), links, small coloured text */
+  --brand-turquoise-deep:#0B7A76; /* links, small coloured text */
+  --brand-ink:#14211D;            /* body text */
+  --brand-cream:#FBF3E3;          /* page background */
+  --brand-white:#FFFFFF;
+}
+body{background:var(--brand-cream);color:var(--brand-ink)}
+a{color:var(--brand-turquoise-deep);text-decoration:underline}
+.btn-primary{background:var(--brand-vermilion-deep);color:#fff;font-weight:700}
+.site-logo{height:40px;width:auto;display:block}
+.site-logo--symbol{display:none;height:36px}
+@media (max-width:480px){.site-logo--full{display:none}.site-logo--symbol{display:block}}

@@ -1,5 +1,12 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Hind_Siliguri } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+  Anek_Bangla,
+  Hind_Siliguri,
+  Noto_Sans,
+  Noto_Sans_Bengali,
+  Poppins,
+} from "next/font/google";
+import { brandColors } from "@/lib/brand";
 import "./globals.css";
 import "./landing.css";
 import { AttributionCapture } from "@/components/attribution-capture";
@@ -11,18 +18,49 @@ import { SiteJsonLd } from "@/components/site-jsonld";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { siteConfig } from "@/lib/site";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["700"],
+  display: "swap",
+});
+
+const notoSans = Noto_Sans({
+  variable: "--font-noto-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const anekBangla = Anek_Bangla({
+  variable: "--font-anek-bangla",
+  subsets: ["bengali"],
+  weight: ["700"],
   display: "swap",
 });
 
 const hindSiliguri = Hind_Siliguri({
   variable: "--font-hind",
   subsets: ["latin", "bengali"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600"],
   display: "swap",
 });
+
+const notoSansBengali = Noto_Sans_Bengali({
+  variable: "--font-noto-bengali",
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const defaultOgQuery = new URLSearchParams({
+  title: siteConfig.name,
+  label: "Community portal",
+}).toString();
+
+export const viewport: Viewport = {
+  themeColor: brandColors.vermilionDeep,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -33,7 +71,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   alternates: { canonical: "/" },
-  // Icons come from file conventions only: favicon.ico, icon.svg, apple-icon.png
+  // Icons: app/icon.svg, favicon.ico, apple-icon.png (Rickshaw kit-c)
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
@@ -42,7 +80,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/icons/ob-og.png",
+        url: `/og?${defaultOgQuery}`,
         width: 1200,
         height: 630,
         alt: siteConfig.name,
@@ -53,7 +91,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/icons/ob-og.png"],
+    images: [`/og?${defaultOgQuery}`],
   },
 };
 
@@ -65,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${hindSiliguri.variable} js h-full antialiased`}
+      className={`${poppins.variable} ${notoSans.variable} ${anekBangla.variable} ${hindSiliguri.variable} ${notoSansBengali.variable} js h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg text-ink">
         {/* No-JS: keep motion targets visible when CSS assumes `.js` is present. */}

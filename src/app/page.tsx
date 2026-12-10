@@ -1,7 +1,6 @@
 import { AudienceSwitcher } from "@/components/audience-switcher";
 import { LandingAtmosphere } from "@/components/landing-atmosphere";
 import { LandingHero } from "@/components/landing-hero";
-import { LiveCoverage } from "@/components/live-coverage";
 import { NewsletterCard } from "@/components/newsletter-card";
 import { PackageCta } from "@/components/package-cta";
 import { ProcessDiagram } from "@/components/process-diagram";
@@ -31,7 +30,7 @@ export default async function Home() {
     resourceCount;
 
   return (
-    <div className="landing-page">
+    <div className="landing-page surface-shell" data-surface="bridge">
       <ScrollReveal />
       <LandingHero
         guideCount={guideCount}
@@ -39,115 +38,8 @@ export default async function Home() {
         metricLabel="published guides"
       />
 
-      <LandingAtmosphere variant="ripple" className="section-y">
-        <div data-reveal className="site-container">
-          <LiveCoverage
-            eyebrow="Live coverage dashboard"
-            title="Portal at a glance"
-            description="Counters use published collection counts on this site, not marketing estimates. Rings show training split only (not repeated elsewhere)."
-            metrics={[
-              {
-                value: modules.length,
-                label: "Module guides",
-                href: "/modules",
-              },
-              {
-                value: industries.length,
-                label: "Industry playbooks",
-                href: "/industries",
-              },
-              {
-                value: trainingCount,
-                label: "Training topics",
-                href: "/training",
-              },
-              {
-                value: comparisons.length,
-                label: "ERP comparisons",
-                href: "/comparisons",
-              },
-              {
-                value: packageCount,
-                label: "Packages",
-                href: "/packages",
-              },
-              {
-                value: resourceCount,
-                label: "Resources",
-                href: "/resources",
-              },
-            ]}
-            trackTitle="Training track split"
-            tracks={[
-              {
-                label: "Functional topics",
-                value: trainingFunctional.length,
-                max: Math.max(trainingCount, 1),
-                href: "/training/functional",
-              },
-              {
-                label: "Technical topics",
-                value: trainingTechnical.length,
-                max: Math.max(trainingCount, 1),
-                href: "/training/technical",
-              },
-            ]}
-          />
-        </div>
-      </LandingAtmosphere>
-
-      <LandingAtmosphere variant="threads" className="section-y">
-        <div data-reveal className="site-container">
-          <p className="landing-kicker">Motion map</p>
-          <h2 className="landing-section-title">How knowledge flows</h2>
-          <p className="landing-section-lead">
-            A diagram of the portal journey. Same destinations, clearer sequence.
-          </p>
-          <div className="mt-8">
-            <ProcessDiagram
-              nodes={[
-                {
-                  id: "learn",
-                  label: "Learn",
-                  detail: "Pathways & syllabi",
-                  href: "/learning-center",
-                  icon: "book",
-                },
-                {
-                  id: "map",
-                  label: "Map",
-                  detail: "Modules & industries",
-                  href: "/modules",
-                  icon: "boxes",
-                },
-                {
-                  id: "compare",
-                  label: "Compare",
-                  detail: "ERP shortlists",
-                  href: "/comparisons",
-                  icon: "scale",
-                },
-                {
-                  id: "plan",
-                  label: "Plan",
-                  detail: "Cost & go-live",
-                  href: "/implementation-guide",
-                  icon: "clipboard",
-                },
-                {
-                  id: "act",
-                  label: "Act",
-                  detail: "Training or consult",
-                  href: "/contact",
-                  icon: "rocket",
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </LandingAtmosphere>
-
-      <section className="site-container section-y">
+      {/* Findability C: hero → audience → journey → newsletter → PackageCta */}
+      <section className="site-container section-y surface-bridge-paths">
         <div data-reveal>
           <p className="landing-kicker">Start where you are</p>
           <h2 className="landing-section-title">Paths by audience</h2>
@@ -239,6 +131,57 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <LandingAtmosphere variant="threads" className="section-y">
+        <div data-reveal className="site-container">
+          <p className="landing-kicker">Motion map</p>
+          <h2 className="landing-section-title">How knowledge flows</h2>
+          <p className="landing-section-lead">
+            A diagram of the portal journey. Same destinations, clearer sequence.
+          </p>
+          <div className="mt-8">
+            <ProcessDiagram
+              nodes={[
+                {
+                  id: "learn",
+                  label: "Learn",
+                  detail: "Pathways & syllabi",
+                  href: "/learning-center",
+                  icon: "book",
+                },
+                {
+                  id: "map",
+                  label: "Map",
+                  detail: "Modules & industries",
+                  href: "/modules",
+                  icon: "boxes",
+                },
+                {
+                  id: "compare",
+                  label: "Compare",
+                  detail: "ERP shortlists",
+                  href: "/comparisons",
+                  icon: "scale",
+                },
+                {
+                  id: "plan",
+                  label: "Plan",
+                  detail: "Cost & go-live",
+                  href: "/implementation-guide",
+                  icon: "clipboard",
+                },
+                {
+                  id: "act",
+                  label: "Act",
+                  detail: "Training or consult",
+                  href: "/contact",
+                  icon: "rocket",
+                },
+              ]}
+            />
+          </div>
+        </div>
+      </LandingAtmosphere>
 
       <section className="landing-panel section-y">
         <div

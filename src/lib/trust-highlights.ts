@@ -1,10 +1,8 @@
-import { siteConfig } from "@/lib/site";
-
 export type TrustHighlight = {
   id: string;
   title: string;
   summary: string;
-  kind: "workshop" | "operator";
+  kind: "workshop" | "community";
   href: string;
   external?: boolean;
   cta: string;
@@ -12,7 +10,7 @@ export type TrustHighlight = {
 
 /**
  * Honest trust signals only — no invented customers or named case studies.
- * Operator proof links to Binary Quest; workshop items stay educational.
+ * No public operator branding; workshop / community items stay educational.
  */
 export const trustHighlights: TrustHighlight[] = [
   {
@@ -34,13 +32,12 @@ export const trustHighlights: TrustHighlight[] = [
     cta: "Explore training pathways",
   },
   {
-    id: "operator-proof",
-    title: "Implementation proof on Binary Quest",
+    id: "community-guides",
+    title: "Ungated learning guides",
     summary:
-      "Full company background and genuine customer case studies live on the operator site. This portal stays educational.",
-    kind: "operator",
-    href: siteConfig.operator.odooPartnerUrl,
-    external: true,
-    cta: "View Binary Quest Odoo practice",
+      "Module, industry, and comparison guides stay readable without sign-up. Ask for contact details only when you request consultation or downloads we send.",
+    kind: "community",
+    href: "/learning-center",
+    cta: "Open the learning center",
   },
 ];

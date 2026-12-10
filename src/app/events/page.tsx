@@ -3,6 +3,7 @@ import Link from "next/link";
 import { InquiryForm } from "@/components/inquiry-form";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterCard } from "@/components/newsletter-card";
+import { SurfaceShell } from "@/components/surface-shell";
 import { PageIntro } from "@/components/visual-ui";
 import {
   listPastEvents,
@@ -42,14 +43,14 @@ function EventRow({ event }: { event: CommunityEvent }) {
         <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium">
           <Link
             href={`/events/${event.slug}`}
-            className="text-brand underline underline-offset-4"
+            className="text-accent-deep underline underline-offset-4"
           >
             Session details
           </Link>
           {event.status === "upcoming" ? (
             <Link
               href={`/events/${event.slug}#register`}
-              className="text-brand underline underline-offset-4"
+              className="text-accent-deep underline underline-offset-4"
             >
               Register interest
             </Link>
@@ -57,7 +58,7 @@ function EventRow({ event }: { event: CommunityEvent }) {
           {event.recordingUrl ? (
             <a
               href={event.recordingUrl}
-              className="text-brand underline underline-offset-4"
+              className="text-accent-deep underline underline-offset-4"
               target="_blank"
               rel="noreferrer"
             >
@@ -67,7 +68,7 @@ function EventRow({ event }: { event: CommunityEvent }) {
           {event.recapPath ? (
             <Link
               href={event.recapPath}
-              className="text-brand underline underline-offset-4"
+              className="text-accent-deep underline underline-offset-4"
             >
               Written follow-up
             </Link>
@@ -105,7 +106,7 @@ export default function EventsPage() {
   ];
 
   return (
-    <div className="site-container section-y">
+    <SurfaceShell surface="learn" className="site-container section-y">
       <JsonLd data={schemas} />
       <PageIntro
         title="Events & webinars"
@@ -176,6 +177,6 @@ export default function EventsPage() {
         </div>
         <NewsletterCard />
       </div>
-    </div>
+    </SurfaceShell>
   );
 }
