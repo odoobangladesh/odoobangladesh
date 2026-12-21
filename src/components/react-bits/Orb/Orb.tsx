@@ -276,7 +276,7 @@ const Orb = ({
   const wakeRef = useRef<(() => void) | null>(null);
   const palette: string[] = Array.isArray(colors) ? colors : [];
   const settings: Settings = {
-    colors: [palette[0] ?? '#9c43fe', palette[1] ?? palette[0] ?? '#4cc2e9', palette[2] ?? '#101499'].map(String),
+    colors: [palette[0] ?? '#D7402B', palette[1] ?? palette[0] ?? '#11A5A0', palette[2] ?? '#F7C23E'].map(String),
     hue,
     backgroundColor: String(backgroundColor),
     size: clamp(size, 0.1, 3),
