@@ -443,7 +443,7 @@ export const WarmTooltipGroup = forwardRef<WarmTooltipGroupHandle, WarmTooltipGr
               }
             >
               <motion.span
-                className="absolute inset-0 rounded-[var(--wt-radius)] [background:var(--wt-surface)] [color:var(--wt-ink)] [box-shadow:0_1px_2px_rgba(0,0,0,0.12),0_8px_24px_-8px_rgba(0,0,0,0.45)] [transform-origin:var(--wt-origin)] contrast-more:[box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--wt-ink)_40%,transparent)]"
+                className="absolute inset-0 rounded-[var(--wt-radius)] [background:var(--wt-surface)] [color:var(--wt-ink)] [box-shadow:0_1px_2px_rgb(20_33_29_/_0.12),0_8px_24px_-8px_rgb(20_33_29_/_0.22)] [transform-origin:var(--wt-origin)] contrast-more:[box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--wt-ink)_40%,transparent)]"
                 style={{ transform: pop, opacity: presence, filter: blur }}
               >
                 <AnimatePresence initial={false} custom={st.current.swap}>
@@ -680,8 +680,8 @@ const WarmTooltip: React.FC<WarmTooltipProps> = ({
   side = 'top',
   delay,
   warmWindow,
-  surfaceColor = '#f5f5f5',
-  inkColor = '#18181b',
+  surfaceColor = 'var(--surface)',
+  inkColor = 'var(--ink)',
   size = 'md',
   radius = 8,
   gap = 8,

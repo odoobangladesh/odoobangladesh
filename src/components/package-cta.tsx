@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CtaSpark } from "@/components/cta-spark";
 import { ServiceDisclosure } from "@/components/operator-disclosure";
 import SpotlightCard from "@/components/react-bits/SpotlightCard/SpotlightCard";
+import { brandColors } from "@/lib/brand";
 import { siteConfig } from "@/lib/site";
 import { withStoredUtms } from "@/lib/utm";
 
@@ -27,7 +28,7 @@ export function PackageCta({
   return (
     <SpotlightCard
       theme="dark"
-      spotlightColor="#F4F1E8"
+      spotlightColor={brandColors.paper}
       intensity={0.18}
       spotlightSize={320}
       softness={0.8}

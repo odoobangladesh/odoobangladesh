@@ -110,7 +110,7 @@ export function DonutChart({
                   dx="0"
                   dy="6"
                   stdDeviation="8"
-                  floodColor="rgb(13 27 22 / 0.12)"
+                  floodColor="rgb(20 33 29 / 0.12)"
                 />
               </filter>
             </defs>

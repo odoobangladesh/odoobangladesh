@@ -249,7 +249,7 @@ const link = (gl: WebGL2RenderingContext): Program | null => {
 const Orb = ({
   colors = ['#17305C', '#F2B134', '#E3E8F1'],
   hue = 0,
-  backgroundColor = '#000000',
+  backgroundColor = 'transparent',
   size = 1,
   glow = 1,
   bleed = 1,

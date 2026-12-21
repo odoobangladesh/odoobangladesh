@@ -90,7 +90,7 @@ export function ExitIntentLeadModal() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 grid place-items-center bg-[rgb(13_27_22_/_0.48)] p-4 backdrop-blur-[4px] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+      className={`fixed inset-0 z-50 grid place-items-center bg-[rgb(20_33_29_/_0.48)] p-4 backdrop-blur-[4px] transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] ${
         leaving ? "opacity-0" : "opacity-100"
       }`}
       role="dialog"

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
+import { brandColors } from "@/lib/brand";
 
 const Threads = dynamic(
   () => import("@/components/react-bits/Threads/Threads"),
@@ -43,8 +44,8 @@ export function LandingAtmosphere({
         <div className="landing-band-fx" aria-hidden="true">
           {variant === "threads" ? (
             <Threads
-              color="#17305C"
-              accentColor="#F2B134"
+              color={brandColors.navy}
+              accentColor={brandColors.saffron}
               amplitude={0.55}
               distance={0.25}
               enableMouseInteraction
@@ -60,7 +61,7 @@ export function LandingAtmosphere({
             />
           ) : (
             <RippleGrid
-              color="#17305C"
+              color={brandColors.navy}
               variant="dots"
               cellSize={28}
               lineWidth={1}
