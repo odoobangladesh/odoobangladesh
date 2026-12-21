@@ -217,7 +217,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/training"
-            className="hidden h-10 items-center rounded-[var(--radius-control)] bg-brand px-3 text-sm font-semibold text-on-brand transition-colors duration-[var(--dur-fast)] hover:bg-brand-deep sm:inline-flex"
+            className="hidden h-10 items-center rounded-[var(--radius-control)] bg-brand px-3 text-sm font-semibold text-on-brand transition-colors duration-[var(--dur-fast)] hover:bg-brand-hover sm:inline-flex"
           >
             Explore training
           </Link>
